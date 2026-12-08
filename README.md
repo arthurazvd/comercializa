@@ -43,7 +43,7 @@ Para instalar, configurar usuários/ambientes, publicar ou resolver problemas, c
 
 ## Testes, cobertura e SonarQube
 
-A CI executa os testes do backend e do frontend, valida o build e exige **cobertura mínima de 70% do backend**. A análise SonarQube está configurada na mesma pipeline; o SonarQube é executado quando seus secrets estão configurados; os demais controles são obrigatórios. A execução manual de análise também está disponível nos dias de aula.
+A CI executa os testes do backend e do frontend, valida o build e exige **cobertura mínima de 70% do backend**. A análise SonarQube está configurada na mesma pipeline; o SonarQube e seus secrets são obrigatórios no pipeline final. A execução manual de análise também está disponível nos dias de aula.
 
 ```bash
 cd backend
@@ -71,3 +71,11 @@ npm ci && npm test && npm run build
 ## Repositório e contribuições
 
 [github.com/arthurazvd/comercializa](https://github.com/arthurazvd/comercializa) · Desenvolvimento em `feature/*` a partir de `develop`, por Pull Request. `main` representa código publicado. Veja o [fluxo de contribuição](docs/29-ci-sonarqube-gitflow.md).
+
+## Projeto final — DevOps e CI/CD
+
+[![CI/CD](https://github.com/arthurazvd/comercializa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arthurazvd/comercializa/actions/workflows/ci.yml)
+
+[Relatório técnico CI/CD](docs/relatorio-ci-cd.md) · [Workflow](.github/workflows/ci.yml)
+
+O pipeline final exige SonarQube e Playwright, além de lint, testes, cobertura e Docker. O CD ocorre exclusivamente em push na main aprovada. Para execução local, use `docker compose up -d --build` e acesse http://127.0.0.1:8000.

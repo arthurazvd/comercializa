@@ -3,7 +3,7 @@ services:
     name: comercializa-tarefa04
     runtime: docker
     plan: free
-    branch: feature/tarefa04-cicd
+    branch: main
     dockerfilePath: ./Dockerfile
     dockerContext: .
     autoDeployTrigger: 'off'
