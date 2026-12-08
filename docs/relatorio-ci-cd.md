@@ -105,9 +105,9 @@ O bloqueio de CD é implementado pelas dependências entre jobs e condição de 
 | Desempenho básico | carregamento com networkidle inferior a 3 s nas rotas testadas | Job E2E aprovado; sem ensaio de carga ou percentis |
 | Instrumentação | telemetria DOM e oráculo estrutural determinístico sem chave Gemini na CI | Job E2E aprovado; não comprova chamada de IA externa |
 | Disponibilidade | smoke local PostgreSQL e smoke público com revisão | CI/CD aprovado |
-| Mutação | Mutmut 2.5.1, services.py e stock_lots.py, workflow separado | Resultado válido ainda não confirmado |
+| Mutação | Mutmut 2.5.1, services.py e stock_lots.py, workflow separado | 361/366 mortos; 98,63%; gate interno de 95% satisfeito |
 
-A mutação avalia a eficácia das asserções, não apenas cobertura de linhas. Consultar [plano de mutação](27-testes-de-mutacao.md) e [workflow](../.github/workflows/mutation.yml). Registrar mortos, sobreviventes, timeouts e taxa somente após execução válida; a documentação anterior relata problema de instrumentação com a versão 3.x. Para a apresentação, mostrar os relatórios de cobertura, Playwright, Sonar e mutação quando disponível. Os testes não funcionais existentes são verificações automatizadas limitadas ao ambiente e aos cenários selecionados; não demonstram capacidade sob carga, segurança integral ou conformidade total de acessibilidade.
+A mutação avalia a eficácia das asserções, não apenas cobertura de linhas. Consultar [plano de mutação](27-testes-de-mutacao.md) e [workflow](../.github/workflows/mutation.yml). A execução final válida registrou 361 mortos, cinco sobreviventes, zero timeouts, suspeitos ou ignorados; score de 98,63%. A versão 3.x anterior tinha problema de instrumentação. Para a apresentação, mostrar os relatórios de cobertura, Playwright, Sonar e mutação quando disponível. Os testes não funcionais existentes são verificações automatizadas limitadas ao ambiente e aos cenários selecionados; não demonstram capacidade sob carga, segurança integral ou conformidade total de acessibilidade.
 
 ## 7. Referências
 
@@ -117,3 +117,45 @@ A mutação avalia a eficácia das asserções, não apenas cobertura de linhas.
 - Render: https://render.com/docs/deploys
 - Docker: https://docs.docker.com/
 - SonarQube: https://docs.sonarsource.com/
+
+## 8. Resultado final de mutação
+
+### Resultados finais — 08/12/2026
+
+| Execução válida | Total | Mortos | Sobreviventes | Score |
+|---|---:|---:|---:|---:|
+| Baseline | 366 | 246 | 120 | 67,21% |
+| Primeira melhoria | 366 | 356 | 10 | 97,27% |
+| Melhoria final | 366 | 361 | 5 | 98,63% |
+
+O ganho é de 31,42 pontos percentuais e a redução de sobreviventes é de 95,83%.
+Não houve timeout, suspeitos ou ignorados. O XML final confirma 366 casos, cinco falhas
+`bad_survived` e zero erros. O código de saída 2 do Mutmut indica sobreviventes;
+o gate interno de 95% é satisfeito (aprovação do workflow informada pela equipe).
+Esse limiar é uma decisão técnica do projeto, não exigência confirmada da disciplina.
+A métrica cobre somente os dois módulos selecionados, não o sistema inteiro.
+
+### Análise dos sobreviventes finais
+
+| ID | Módulo / linha | Mutação | Interpretação |
+|---|---|---|---|
+| 65 | services.py:61 | Sentinela 16 → 17 | Ambas fora da janela 0–15; candidato a equivalente |
+| 118 | services.py:101 | max_digits 14 → 15 | Precisão SQL; investigar limites e outros bancos |
+| 119 | services.py:102 | decimal_places 2 → 3 | Precisão SQL; investigar arredondamento e outros bancos |
+| 207 | services.py:200 | Prioridade baixa 2 → 3 | Ordem relativa preservada; candidato a equivalente |
+| 351 | stock_lots.py:74 | Ordenação de lote recebido 1 → 2 | Ordem relativa preservada; candidato a equivalente |
+
+Não se excluíram os sobreviventes do denominador, nem se declarou equivalência formal.
+A repetição acidental do workflow antigo (246 mortos) não constitui uma etapa de melhoria;
+a branch desse artefato não foi confirmada.
+
+### Evidências e rastreabilidade
+
+- [Log final](evidencias-mutacao/final/mutation-run.log)
+- [Resumo final](evidencias-mutacao/final/mutation-results.txt)
+- [XML final](evidencias-mutacao/final/mutation-results.xml)
+- [Código de saída](evidencias-mutacao/final/mutation-exit-code.txt)
+- [Workflow de mutação](../.github/workflows/mutation.yml)
+- [Histórico de execuções](https://github.com/arthurazvd/comercializa/actions/workflows/mutation.yml)
+- [Issue #16](https://github.com/arthurazvd/comercializa/issues/16)
+- Commits de melhoria informados: `28d8787` e `8bfb86e`. O ZIP final não contém SHA ou URL da execução; conferir no GitHub antes de atribuir a evidência a um commit específico.

@@ -1,0 +1,16 @@
+To apply a mutant on disk:
+    mutmut apply <id>
+
+To show a mutant:
+    mutmut show <id>
+
+
+Survived 🙁 (5)
+
+---- core/services.py (4) ----
+
+65, 118-119, 207
+
+---- core/stock_lots.py (1) ----
+
+351
