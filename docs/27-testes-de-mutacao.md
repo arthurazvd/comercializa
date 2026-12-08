@@ -88,3 +88,47 @@ a branch desse artefato não foi confirmada.
 - Mutantes equivalentes à lógica original precisam de análise e justificativa; resultados automáticos não são prova de qualidade isoladamente.
 
 Ver também [Plano de Testes](07-plano-de-testes.md), [CI e GitFlow](29-ci-sonarqube-gitflow.md) e [Manual de Execução](28-manual-de-execucao.md).
+
+
+## Histórico das melhorias (consolidado)
+
+
+## Linha de base (08/12/2026)
+
+Mutmut 2.5.1: 366 mutantes processados, 246 mortos, 120 sobreviventes,
+zero timeouts, suspeitos ou ignorados. Tempo do job: 12m30s.
+Mutation Score = 246 / 366 × 100 = 67,21%.
+
+| Módulo | Sobreviventes |
+|---|---:|
+| core/services.py | 89 |
+| core/stock_lots.py | 31 |
+
+Fonte: artefato evidencia-mutacao, arquivos mutation-results.txt e mutation-results.xml.
+
+## Melhorias propostas
+
+Testes de regressão de fronteiras (estoque mínimo, validade hoje e em 15 dias,
+prioridades), contratos de retorno, cálculos e limites do dashboard, custos e
+saldos por lote, FEFO, estoque insuficiente e falha de atualização concorrente.
+Exemplos de mutantes alvo: 14, 15, 17, 53, 54, 75, 76, 106, 133, 170, 171,
+218, 269, 275, 279, 300, 325, 331, 340, 348 e 356.
+
+
+
+Execução 1: 246/366 mortos (67,21%), 120 sobreviventes. Execução 2: 356/366 mortos (97,27%), 10 sobreviventes, zero timeouts, suspeitos ou ignorados. Ganho de 30,05 pontos percentuais (valores não arredondados); redução de 91,67% nos sobreviventes. O XML confirma 366 casos, 10 falhas de tipo bad_survived, zero erros.
+
+| ID | Diagnóstico | Ação |
+|---|---|---|
+|65|Sentinela 16 → 17, ambas fora da janela 0–15|Candidato a equivalente|
+|71|Estoque > 0 → >= 0|Teste defensivo com lote residual|
+|109|Janela 15 → 16 dias|Teste do contrato de janela passado ao serviço|
+|118/119|Precisão DecimalField da expressão SQL|Possível equivalência no ambiente testado; investigar outros bancos e limites monetários|
+|144|Inclui saldo zero na seleção|Teste defensivo com lote residual|
+|207|Prioridade baixa 2 → 3; ordem relativa intacta|Candidato a equivalente|
+|292|Conjunção → disjunção para validade de saldo legado|Testes com saldo totalmente rastreado e saldo legado sem validade|
+|346|break → continue após consumir o necessário|Teste de interrupção da iteração, contrato de eficiência|
+|351|Ordenação de lote recebido 1 → 2, mesma ordem relativa|Candidato a equivalente|
+
+Nenhum mutante foi excluído. Meta interna proposta de 95% (não é exigência confirmada da disciplina), aplicada ao total bruto, inclusive candidatos a equivalência. O gate exige execução completa, XML consistente, código de saída esperado e ausência de timeouts, suspeitos e ignorados. Resultados abaixo de 95% e erros reais continuam falhando. A execução final fornecida confirmou o efeito das melhorias. Cinco mutantes adicionais foram mortos.
+
