@@ -1,5 +1,7 @@
 """Autenticação por token para o frontend hospedado em outro domínio."""
+import os
 from django.conf import settings
+from django.db import connection, DatabaseError
 from django.contrib.auth import authenticate
 from rest_framework import status
 from rest_framework.authtoken.models import Token
@@ -13,7 +15,16 @@ class HealthView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        return Response({'status': 'ok'})
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute('SELECT 1')
+                cursor.fetchone()
+        except DatabaseError:
+            return Response({'status': 'unavailable'}, status=503, headers={'Cache-Control': 'no-store'})
+        return Response({'status': 'ok'}, headers={
+            'Cache-Control': 'no-store',
+            'X-Comercializa-Revision': os.getenv('RENDER_GIT_COMMIT', 'local'),
+        })
 
 
 class SessionStatusView(APIView):

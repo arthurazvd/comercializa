@@ -104,6 +104,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
+    'http://localhost:4173',
+    'http://127.0.0.1:4173',
     *env_csv('CORS_ALLOWED_ORIGINS'),
 ]
 # Autoriza a chave usada em cadastros idempotentes pelo frontend Cloudflare.
@@ -138,3 +140,10 @@ if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
     SECURE_REFERRER_POLICY = 'same-origin'
+
+# Distribuição integrada do frontend no contêiner, sem alterar o modo Vite local.
+FRONTEND_DIST = BASE_DIR / 'frontend_dist'
+if FRONTEND_DIST.is_dir():
+    if DEBUG:
+        MIDDLEWARE.insert(2, 'whitenoise.middleware.WhiteNoiseMiddleware')
+    WHITENOISE_ROOT = FRONTEND_DIST
