@@ -79,8 +79,3 @@ npm ci && npm test && npm run build
 [Relatório técnico CI/CD](docs/relatorio-ci-cd.md) · [Workflow](.github/workflows/ci.yml)
 
 O pipeline final exige SonarQube e Playwright, além de lint, testes, cobertura e Docker. O CD ocorre exclusivamente em push na main aprovada. Para execução local, use `docker compose up -d --build` e acesse http://127.0.0.1:8000.
-
-
-## Importação de histórico e previsão (v1.7.1)
-
-Veja [guia de importação e execução](demo/LEIA-ME.md). Em **Movimentações → Importar XML** (ao final da página), o importador valida e grava registros efetivos no banco regular; o histórico sintético fornecido é exclusivamente para análise local isolada.
