@@ -37,3 +37,106 @@ def test_invalid_stock_rolls_back_and_simulation_blocked(settings):
     assert not Product.objects.exists() and not HistoricalImport.objects.exists()
     assert post(client,XML.replace(b'origin="recorded"',b'origin="simulated"'),True).status_code==400
     assert not Sale.objects.exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('old,new', [
+    (b'version="1"', b'version="2"'),
+    (b'TEST-2025-001', b'bad'),
+    (b'end="2025-01-03"', b'end="2024-01-03"'),
+    (b'end="2025-01-03"', b'end="2999-01-03"'),
+    (b'sku="TEST-01"', b'sku="bad sku"'),
+    (b'name="Produto de teste"', b'name=""'),
+    (b'sale_price="10.00"', b'sale_price="1.00"'),
+    (b'purchase_price="5.00"', b'purchase_price="NaN"'),
+    (b'purchase_price="5.00"', b'purchase_price="100000000.00"'),
+    (b'purchase_price="5.00"', b'purchase_price="1.001"'),
+    (b'quantity="10"', b'quantity="0"'),
+    (b'09:00:00-03:00', b'09:00:00'),
+    (b'2025-01-01T09:00', b'2024-01-01T09:00'),
+    (b'unit_cost="5.00"', b'unit_cost="11.00"'),
+    (b'channel="varejo"', b'channel="unknown"'),
+    (b'discount="0.00"', b'discount="21.00"'),
+    (b'<item ', b'<unknown '),
+    (b'category="frete"', b'category="unknown"'),
+    (b'description="Frete de teste"', b'description="'+b'a'*201+b'"'),
+    (b'introduced="2025-01-01"', b'introduced="2025-01-02"'),
+    (b'<product sku=', b'<unknown sku='),
+])
+def test_invalid_xml_variants_are_atomic(settings, old, new):
+    settings.REQUIRE_AUTH = False
+    response = post(APIClient(), XML.replace(old, new), True)
+    assert response.status_code == 400, response.data
+    assert not Product.objects.exists()
+    assert not HistoricalImport.objects.exists()
+
+
+@pytest.mark.django_db
+def test_missing_catalog_and_invalid_events(settings):
+    settings.REQUIRE_AUTH = False
+    client = APIClient()
+    variants = [XML.replace(b'<events>', b'<other>').replace(b'</events>', b'</other>'),
+                XML.replace(b'<receipt ', b'<other '),
+                b'<!DOCTYPE comercializa_history [<!ENTITY x "a">]>' + XML]
+    for raw in variants:
+        assert post(client, raw, True).status_code == 400
+        assert not Product.objects.exists()
+
+
+@pytest.mark.django_db
+def test_existing_product_and_expired_lot(settings):
+    settings.REQUIRE_AUTH = False
+    client = APIClient()
+    Product.objects.create(name='Outro', sku='test-01', sale_price=10)
+    assert post(client, apply=True).status_code == 400
+    assert Product.objects.count() == 1
+    Product.objects.all().delete()
+    expired = XML.replace(b'introduced="2025-01-01"', b'introduced="2025-01-01" expiration_date="2025-01-01"')
+    assert post(client, expired, True).status_code == 400
+    assert not Product.objects.exists() and not HistoricalImport.objects.exists()
+
+
+@pytest.mark.django_db
+def test_import_permissions_and_file_validation(settings, django_user_model):
+    settings.REQUIRE_AUTH = True
+    client = APIClient()
+    user = django_user_model.objects.create_user(username='regular')
+    client.force_authenticate(user=user)
+    assert post(client, apply=True).status_code == 403
+    user.is_staff = True
+    user.save(update_fields=['is_staff'])
+    assert client.post('/api/history-import/', {}, format='multipart').status_code == 400
+    assert post(client, apply=True).status_code == 201
+
+
+@pytest.mark.django_db
+def test_commands_preview_apply_and_error(settings, tmp_path):
+    from io import StringIO
+    from django.core.management import call_command, CommandError
+    settings.REQUIRE_AUTH = False
+    path = tmp_path / 'history.xml'
+    path.write_bytes(XML)
+    output = StringIO()
+    call_command('importar_demo', str(path), stdout=output)
+    assert not Product.objects.exists()
+    call_command('importar_historico', str(path), apply=True, stdout=output)
+    assert Product.objects.get().stock == 8
+    assert 'revenue' in output.getvalue()
+    with pytest.raises(CommandError):
+        call_command('importar_historico', str(path), apply=True)
+    with pytest.raises(CommandError):
+        call_command('importar_historico', str(tmp_path/'missing.xml'))
+
+
+def test_parse_size_and_simulated_database_guard(settings, monkeypatch):
+    from types import SimpleNamespace
+    from core import history_import
+    with pytest.raises(ValueError, match='8 MB'):
+        history_import.parse_history(b'x' * 8_000_001)
+    settings.DEMO_MODE = True
+    raw = XML.replace(b'origin="recorded"', b'origin="simulated"')
+    monkeypatch.setattr(history_import, 'connection', SimpleNamespace(vendor='postgresql'))
+    with pytest.raises(ValueError, match='Banco de análise'):
+        history_import.parse_history(raw)
+    monkeypatch.setattr(history_import, 'connection', SimpleNamespace(vendor='sqlite', settings_dict={'NAME':'comercializa_analise.sqlite3'}))
+    assert history_import.parse_history(raw)[0].get('origin') == 'simulated'

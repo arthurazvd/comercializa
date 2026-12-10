@@ -1,5 +1,6 @@
 from decimal import InvalidOperation
 from xml.etree.ElementTree import ParseError
+from defusedxml.common import DefusedXmlException
 from django.conf import settings
 from django.db import IntegrityError
 from rest_framework.views import APIView
@@ -20,6 +21,6 @@ class HistoryImportView(APIView):
             result = import_history(file.read(), apply=apply)
         except IntegrityError:
             return Response({'detail':'Lote já importado ou conflito de cadastro. Nada foi gravado.'}, status=409)
-        except (ValueError, KeyError, InvalidOperation, ParseError, OverflowError) as exc:
+        except (ValueError, KeyError, InvalidOperation, ParseError, DefusedXmlException, OverflowError) as exc:
             return Response({'detail':str(exc)}, status=400)
         return Response(result, status=201 if apply else 200)

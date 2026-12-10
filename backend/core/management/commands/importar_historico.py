@@ -4,6 +4,7 @@ from core.history_import import import_history
 from django.db import IntegrityError
 from decimal import InvalidOperation
 from xml.etree.ElementTree import ParseError
+from defusedxml.common import DefusedXmlException
 
 class Command(BaseCommand):
     help = 'Importa histórico XML. Prévia por padrão.'
@@ -13,6 +14,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         try:
             result = import_history(Path(options['xml']).read_bytes(), apply=options['apply'])
-        except (OSError, ValueError, KeyError, InvalidOperation, ParseError, IntegrityError, OverflowError) as exc:
+        except (OSError, ValueError, KeyError, InvalidOperation, ParseError, DefusedXmlException, IntegrityError, OverflowError) as exc:
             raise CommandError(str(exc)) from exc
         self.stdout.write(self.style.SUCCESS(str(result)))
