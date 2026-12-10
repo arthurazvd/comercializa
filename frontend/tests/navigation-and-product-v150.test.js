@@ -19,6 +19,8 @@ test('cada tela principal tem endereço próprio e reload preserva a seção', (
     assert.ok(isKnownPagePath(path))
   }
   assert.equal(normalizePath('/estoque/?foo=1'), '/estoque')
+  assert.equal(tabFromPath('/importar'), 'movements')
+  assert.ok(isKnownPagePath('/importar'))
   assert.equal(tabFromPath('/inexistente'), 'dashboard')
   assert.equal(FINANCE_PATH, '/financeiro')
   assert.ok(isFinancePath('/financeiro/'))

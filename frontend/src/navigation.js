@@ -5,6 +5,8 @@ export const TAB_PATHS = Object.freeze({
 })
 export const FINANCE_PATH = '/financeiro'
 const pathTab = Object.fromEntries(Object.entries(TAB_PATHS).map(([tab, path]) => [path, tab]))
+// Compatibilidade com favoritos da versão anterior.
+pathTab['/importar'] = 'movements'
 export function normalizePath(path) {
   const clean = String(path || '/').split(/[?#]/, 1)[0].replace(/\/+$/, '')
   return clean || '/'

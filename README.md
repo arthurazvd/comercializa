@@ -3,6 +3,7 @@
 Sistema web para a gestão de lojas de variedades, com **cadastro de produtos**, fotos, estoque por lote, vendas e estornos, relatórios financeiros e painel de apoio à decisão.
 
 **Tecnologias:** Django + Django REST Framework (API), Vue 3 + Vite (interface), SQLite (desenvolvimento) e PostgreSQL/Neon (produção).
+**Tarefa 04:** [CI/CD, Docker e Quality Gate](docs/tarefa04.md). A publicação da atividade utiliza um serviço Render separado, com deploy automático nativo desativado.
 
 ## Funcionalidades
 
@@ -42,7 +43,7 @@ Para instalar, configurar usuários/ambientes, publicar ou resolver problemas, c
 
 ## Testes, cobertura e SonarQube
 
-A CI executa os testes do backend e do frontend, valida o build e exige **cobertura mínima de 70% do backend**. A análise SonarQube está configurada na mesma pipeline; é necessário configurar os secrets do projeto. A execução manual de análise também está disponível nos dias de aula.
+A CI executa os testes do backend e do frontend, valida o build e exige **cobertura mínima de 70% do backend**. A análise SonarQube está configurada na mesma pipeline; o SonarQube e seus secrets são obrigatórios no pipeline final. A execução manual de análise também está disponível nos dias de aula.
 
 ```bash
 cd backend
@@ -70,3 +71,16 @@ npm ci && npm test && npm run build
 ## Repositório e contribuições
 
 [github.com/arthurazvd/comercializa](https://github.com/arthurazvd/comercializa) · Desenvolvimento em `feature/*` a partir de `develop`, por Pull Request. `main` representa código publicado. Veja o [fluxo de contribuição](docs/29-ci-sonarqube-gitflow.md).
+
+## Projeto final — DevOps e CI/CD
+
+[![CI/CD](https://github.com/arthurazvd/comercializa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arthurazvd/comercializa/actions/workflows/ci.yml)
+
+[Relatório técnico CI/CD](docs/relatorio-ci-cd.md) · [Workflow](.github/workflows/ci.yml)
+
+O pipeline final exige SonarQube e Playwright, além de lint, testes, cobertura e Docker. O CD ocorre exclusivamente em push na main aprovada. Para execução local, use `docker compose up -d --build` e acesse http://127.0.0.1:8000.
+
+
+## Importação de histórico e previsão (v1.7.1)
+
+Veja [guia de importação e execução](demo/LEIA-ME.md). Em **Movimentações → Importar XML** (ao final da página), o importador valida e grava registros efetivos no banco regular; o histórico sintético fornecido é exclusivamente para análise local isolada.

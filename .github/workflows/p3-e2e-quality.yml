@@ -1,10 +1,6 @@
 name: P3 - Sistema, IA, Usabilidade e Acessibilidade
 
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
   workflow_dispatch:
 
 jobs:
@@ -40,7 +36,7 @@ jobs:
       - name: Configurar Node.js 20 (Frontend Vue)
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 

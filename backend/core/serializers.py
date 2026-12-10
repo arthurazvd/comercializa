@@ -147,7 +147,8 @@ class SaleSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sale
         fields = ["id", "created_at", "discount", "subtotal", "total", "items",
-                  "canceled_at", "cancellation_reason", "canceled_by", "refunded_amount"]
+                  "canceled_at", "cancellation_reason", "canceled_by", "refunded_amount", "channel", "is_simulated"]
+        read_only_fields = ["is_simulated"]
 
 
 class SaleItemWriteSerializer(serializers.Serializer):
@@ -156,6 +157,7 @@ class SaleItemWriteSerializer(serializers.Serializer):
 
 
 class SaleCreateSerializer(serializers.Serializer):
+    channel = serializers.ChoiceField(choices=Sale.Channel.choices, default=Sale.Channel.UNSPECIFIED, required=False)
     discount = serializers.DecimalField(
         max_digits=10, decimal_places=2, min_value=Decimal("0.00"),
         required=False, default=Decimal("0.00"),
@@ -207,7 +209,7 @@ class SaleCreateSerializer(serializers.Serializer):
         if validated_data["discount"] > subtotal:
             raise serializers.ValidationError({"discount": "Desconto não pode superar o subtotal."})
 
-        sale = Sale.objects.create(discount=validated_data["discount"])
+        sale = Sale.objects.create(discount=validated_data["discount"], channel=validated_data.get("channel", Sale.Channel.UNSPECIFIED))
         for item in items_data:
             product = products[item["product"].pk]
             quantity = item["quantity"]

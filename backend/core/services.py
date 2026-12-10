@@ -28,7 +28,7 @@ PRIORITY_MEDIUM = 'média'
 
 def _restock_recommendation(product, snapshot, velocity):
     available = snapshot['available_stock']
-    if available > product.minimum_stock:
+    if available > product.minimum_stock or (product.minimum_stock == 0 and velocity <= 0):
         return None
     days_cover = available / velocity if velocity > 0 else None
     priority = ('alta' if available == 0 or

@@ -62,6 +62,13 @@ class ProductImage(models.Model):
 
 
 class Sale(models.Model):
+    class Channel(models.TextChoices):
+        UNSPECIFIED = 'unspecified', 'Não informado'
+        RETAIL = 'varejo', 'Varejo'
+        WHOLESALE = 'atacado', 'Atacado'
+
+    channel = models.CharField(max_length=12, choices=Channel.choices, default=Channel.UNSPECIFIED)
+    is_simulated = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     discount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     canceled_at = models.DateTimeField(null=True, blank=True, db_index=True)
@@ -218,3 +225,10 @@ class FinancialEntry(models.Model):
 
     def __str__(self):
         return f'{self.get_kind_display()}: {self.description} — R$ {self.amount}'
+
+
+class HistoricalImport(models.Model):
+    batch_id = models.CharField(max_length=80, unique=True)
+    sha256 = models.CharField(max_length=64, unique=True)
+    origin = models.CharField(max_length=12, choices=[('simulated','Sintético'),('recorded','Registrado')])
+    created_at = models.DateTimeField(auto_now_add=True)

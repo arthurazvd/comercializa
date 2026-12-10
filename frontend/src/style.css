@@ -1074,3 +1074,9 @@ textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px colo
 [data-theme="dark"] .sale-history-actions .reverse-sale-action {
   color: #ffaa71; /* >= 7.9:1 sobre #182838 */
 }
+
+/* Importação em lote: ferramenta complementar de Movimentações. */
+.movement-import-tools { margin-top: 24px; border-top: 1px solid var(--stroke); padding-top: 12px; }
+.movement-import-tools > summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 600; padding: 8px 4px; }
+.movement-import-tools > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.movement-import-tools[open] > summary { margin-bottom: 12px; }

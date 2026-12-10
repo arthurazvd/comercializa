@@ -1,0 +1,1164 @@
+<?xml version="1.0" ?>
+<testsuites disabled="0" errors="0" failures="5" tests="366" time="0.0">
+	<testsuite disabled="0" errors="0" failures="5" name="mutmut" skipped="0" tests="366" time="0">
+		<testcase name="Mutant #1" file="core/services.py" line="14">
+			<system-out>    return max(gross_revenue - discounts, Decimal(&quot;0&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #2" file="core/services.py" line="14">
+			<system-out>    return max(gross_revenue - discounts, Decimal(&quot;0&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #3" file="core/services.py" line="20">
+			<system-out>        minimum_stock * 2 - stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #4" file="core/services.py" line="20">
+			<system-out>        minimum_stock * 2 - stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #5" file="core/services.py" line="20">
+			<system-out>        minimum_stock * 2 - stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #6" file="core/services.py" line="21">
+			<system-out>        int(round(velocity * 15)) - stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #7" file="core/services.py" line="21">
+			<system-out>        int(round(velocity * 15)) - stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #8" file="core/services.py" line="21">
+			<system-out>        int(round(velocity * 15)) - stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #9" file="core/services.py" line="22">
+			<system-out>        1,</system-out>
+		</testcase>
+		<testcase name="Mutant #10" file="core/services.py" line="26">
+			<system-out>PRIORITY_MEDIUM = 'média'</system-out>
+		</testcase>
+		<testcase name="Mutant #11" file="core/services.py" line="26">
+			<system-out>PRIORITY_MEDIUM = 'média'</system-out>
+		</testcase>
+		<testcase name="Mutant #12" file="core/services.py" line="30">
+			<system-out>    available = snapshot['available_stock']</system-out>
+		</testcase>
+		<testcase name="Mutant #13" file="core/services.py" line="30">
+			<system-out>    available = snapshot['available_stock']</system-out>
+		</testcase>
+		<testcase name="Mutant #14" file="core/services.py" line="31">
+			<system-out>    if available &gt; product.minimum_stock:</system-out>
+		</testcase>
+		<testcase name="Mutant #15" file="core/services.py" line="33">
+			<system-out>    days_cover = available / velocity if velocity &gt; 0 else None</system-out>
+		</testcase>
+		<testcase name="Mutant #16" file="core/services.py" line="33">
+			<system-out>    days_cover = available / velocity if velocity &gt; 0 else None</system-out>
+		</testcase>
+		<testcase name="Mutant #17" file="core/services.py" line="33">
+			<system-out>    days_cover = available / velocity if velocity &gt; 0 else None</system-out>
+		</testcase>
+		<testcase name="Mutant #18" file="core/services.py" line="33">
+			<system-out>    days_cover = available / velocity if velocity &gt; 0 else None</system-out>
+		</testcase>
+		<testcase name="Mutant #19" file="core/services.py" line="34">
+			<system-out>    priority = ('alta' if available == 0 or</system-out>
+		</testcase>
+		<testcase name="Mutant #20" file="core/services.py" line="34">
+			<system-out>    priority = ('alta' if available == 0 or</system-out>
+		</testcase>
+		<testcase name="Mutant #21" file="core/services.py" line="34">
+			<system-out>    priority = ('alta' if available == 0 or</system-out>
+		</testcase>
+		<testcase name="Mutant #22" file="core/services.py" line="35">
+			<system-out>                (days_cover is not None and days_cover &lt;= 3) else PRIORITY_MEDIUM)</system-out>
+		</testcase>
+		<testcase name="Mutant #23" file="core/services.py" line="35">
+			<system-out>                (days_cover is not None and days_cover &lt;= 3) else PRIORITY_MEDIUM)</system-out>
+		</testcase>
+		<testcase name="Mutant #24" file="core/services.py" line="35">
+			<system-out>                (days_cover is not None and days_cover &lt;= 3) else PRIORITY_MEDIUM)</system-out>
+		</testcase>
+		<testcase name="Mutant #25" file="core/services.py" line="35">
+			<system-out>                (days_cover is not None and days_cover &lt;= 3) else PRIORITY_MEDIUM)</system-out>
+		</testcase>
+		<testcase name="Mutant #26" file="core/services.py" line="35">
+			<system-out>                (days_cover is not None and days_cover &lt;= 3) else PRIORITY_MEDIUM)</system-out>
+		</testcase>
+		<testcase name="Mutant #27" file="core/services.py" line="35">
+			<system-out>                (days_cover is not None and days_cover &lt;= 3) else PRIORITY_MEDIUM)</system-out>
+		</testcase>
+		<testcase name="Mutant #28" file="core/services.py" line="37">
+			<system-out>        'type': 'reposição', 'priority': priority,</system-out>
+		</testcase>
+		<testcase name="Mutant #29" file="core/services.py" line="37">
+			<system-out>        'type': 'reposição', 'priority': priority,</system-out>
+		</testcase>
+		<testcase name="Mutant #30" file="core/services.py" line="37">
+			<system-out>        'type': 'reposição', 'priority': priority,</system-out>
+		</testcase>
+		<testcase name="Mutant #31" file="core/services.py" line="38">
+			<system-out>        'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #32" file="core/services.py" line="38">
+			<system-out>        'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #33" file="core/services.py" line="39">
+			<system-out>        'message': f'Repor aproximadamente {calculate_restock_quantity(available, product.minimum_stock, velocity)} unidade(s).',</system-out>
+		</testcase>
+		<testcase name="Mutant #34" file="core/services.py" line="39">
+			<system-out>        'message': f'Repor aproximadamente {calculate_restock_quantity(available, product.minimum_stock, velocity)} unidade(s).',</system-out>
+		</testcase>
+		<testcase name="Mutant #35" file="core/services.py" line="40">
+			<system-out>        'reason': 'Estoque atual está no nível mínimo ou abaixo dele.',</system-out>
+		</testcase>
+		<testcase name="Mutant #36" file="core/services.py" line="40">
+			<system-out>        'reason': 'Estoque atual está no nível mínimo ou abaixo dele.',</system-out>
+		</testcase>
+		<testcase name="Mutant #37" file="core/services.py" line="45">
+			<system-out>    recommendations = []</system-out>
+		</testcase>
+		<testcase name="Mutant #38" file="core/services.py" line="46">
+			<system-out>    if snapshot['expired_units'] &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #39" file="core/services.py" line="46">
+			<system-out>    if snapshot['expired_units'] &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #40" file="core/services.py" line="46">
+			<system-out>    if snapshot['expired_units'] &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #41" file="core/services.py" line="48">
+			<system-out>            'type': 'vencido', 'priority': 'alta',</system-out>
+		</testcase>
+		<testcase name="Mutant #42" file="core/services.py" line="48">
+			<system-out>            'type': 'vencido', 'priority': 'alta',</system-out>
+		</testcase>
+		<testcase name="Mutant #43" file="core/services.py" line="48">
+			<system-out>            'type': 'vencido', 'priority': 'alta',</system-out>
+		</testcase>
+		<testcase name="Mutant #44" file="core/services.py" line="48">
+			<system-out>            'type': 'vencido', 'priority': 'alta',</system-out>
+		</testcase>
+		<testcase name="Mutant #45" file="core/services.py" line="49">
+			<system-out>            'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #46" file="core/services.py" line="49">
+			<system-out>            'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #47" file="core/services.py" line="50">
+			<system-out>            'message': 'Separar unidades vencidas; vender apenas o saldo válido.',</system-out>
+		</testcase>
+		<testcase name="Mutant #48" file="core/services.py" line="50">
+			<system-out>            'message': 'Separar unidades vencidas; vender apenas o saldo válido.',</system-out>
+		</testcase>
+		<testcase name="Mutant #49" file="core/services.py" line="51">
+			<system-out>            'reason': 'Validade já ultrapassada.',</system-out>
+		</testcase>
+		<testcase name="Mutant #50" file="core/services.py" line="51">
+			<system-out>            'reason': 'Validade já ultrapassada.',</system-out>
+		</testcase>
+		<testcase name="Mutant #51" file="core/services.py" line="53">
+			<system-out>    if not snapshot['expiring_units']:</system-out>
+		</testcase>
+		<testcase name="Mutant #52" file="core/services.py" line="53">
+			<system-out>    if not snapshot['expiring_units']:</system-out>
+		</testcase>
+		<testcase name="Mutant #53" file="core/services.py" line="56">
+			<system-out>                   if lot.quantity and today &lt;= lot.expiration_date &lt;= expiration_limit]</system-out>
+		</testcase>
+		<testcase name="Mutant #54" file="core/services.py" line="56">
+			<system-out>                   if lot.quantity and today &lt;= lot.expiration_date &lt;= expiration_limit]</system-out>
+		</testcase>
+		<testcase name="Mutant #55" file="core/services.py" line="56">
+			<system-out>                   if lot.quantity and today &lt;= lot.expiration_date &lt;= expiration_limit]</system-out>
+		</testcase>
+		<testcase name="Mutant #56" file="core/services.py" line="56">
+			<system-out>                   if lot.quantity and today &lt;= lot.expiration_date &lt;= expiration_limit]</system-out>
+		</testcase>
+		<testcase name="Mutant #57" file="core/services.py" line="57">
+			<system-out>    legacy_quantity = product.stock - sum(lot.quantity for lot in product.lots.all())</system-out>
+		</testcase>
+		<testcase name="Mutant #58" file="core/services.py" line="57">
+			<system-out>    legacy_quantity = product.stock - sum(lot.quantity for lot in product.lots.all())</system-out>
+		</testcase>
+		<testcase name="Mutant #59" file="core/services.py" line="58">
+			<system-out>    if (legacy_quantity &gt; 0 and product.expiration_date</system-out>
+		</testcase>
+		<testcase name="Mutant #60" file="core/services.py" line="58">
+			<system-out>    if (legacy_quantity &gt; 0 and product.expiration_date</system-out>
+		</testcase>
+		<testcase name="Mutant #61" file="core/services.py" line="59">
+			<system-out>            and today &lt;= product.expiration_date &lt;= expiration_limit):</system-out>
+		</testcase>
+		<testcase name="Mutant #62" file="core/services.py" line="59">
+			<system-out>            and today &lt;= product.expiration_date &lt;= expiration_limit):</system-out>
+		</testcase>
+		<testcase name="Mutant #63" file="core/services.py" line="59">
+			<system-out>            and today &lt;= product.expiration_date &lt;= expiration_limit):</system-out>
+		</testcase>
+		<testcase name="Mutant #64" file="core/services.py" line="61">
+			<system-out>    days_to_expire = (min(valid_dates) - today).days if valid_dates else 16</system-out>
+		</testcase>
+		<testcase name="Mutant #65" file="core/services.py" line="61">
+			<failure type="failure" message="bad_survived">--- core/services.py
++++ core/services.py
+@@ -58,7 +58,7 @@
+     if (legacy_quantity &gt; 0 and product.expiration_date
+             and today &lt;= product.expiration_date &lt;= expiration_limit):
+         valid_dates.append(product.expiration_date)
+-    days_to_expire = (min(valid_dates) - today).days if valid_dates else 16
++    days_to_expire = (min(valid_dates) - today).days if valid_dates else 17
+     if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:
+         priority = 'alta' if days_to_expire &lt;= 5 else PRIORITY_MEDIUM
+         recommendations.append({
+</failure>
+			<system-out>    days_to_expire = (min(valid_dates) - today).days if valid_dates else 16</system-out>
+		</testcase>
+		<testcase name="Mutant #66" file="core/services.py" line="61">
+			<system-out>    days_to_expire = (min(valid_dates) - today).days if valid_dates else 16</system-out>
+		</testcase>
+		<testcase name="Mutant #67" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #68" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #69" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #70" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #71" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #72" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #73" file="core/services.py" line="62">
+			<system-out>    if 0 &lt;= days_to_expire &lt;= 15 and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #74" file="core/services.py" line="63">
+			<system-out>        priority = 'alta' if days_to_expire &lt;= 5 else PRIORITY_MEDIUM</system-out>
+		</testcase>
+		<testcase name="Mutant #75" file="core/services.py" line="63">
+			<system-out>        priority = 'alta' if days_to_expire &lt;= 5 else PRIORITY_MEDIUM</system-out>
+		</testcase>
+		<testcase name="Mutant #76" file="core/services.py" line="63">
+			<system-out>        priority = 'alta' if days_to_expire &lt;= 5 else PRIORITY_MEDIUM</system-out>
+		</testcase>
+		<testcase name="Mutant #77" file="core/services.py" line="63">
+			<system-out>        priority = 'alta' if days_to_expire &lt;= 5 else PRIORITY_MEDIUM</system-out>
+		</testcase>
+		<testcase name="Mutant #78" file="core/services.py" line="65">
+			<system-out>            'type': 'validade', 'priority': priority,</system-out>
+		</testcase>
+		<testcase name="Mutant #79" file="core/services.py" line="65">
+			<system-out>            'type': 'validade', 'priority': priority,</system-out>
+		</testcase>
+		<testcase name="Mutant #80" file="core/services.py" line="65">
+			<system-out>            'type': 'validade', 'priority': priority,</system-out>
+		</testcase>
+		<testcase name="Mutant #81" file="core/services.py" line="66">
+			<system-out>            'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #82" file="core/services.py" line="66">
+			<system-out>            'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #83" file="core/services.py" line="67">
+			<system-out>            'message': 'Avaliar promoção ou desconto para acelerar a saída.',</system-out>
+		</testcase>
+		<testcase name="Mutant #84" file="core/services.py" line="67">
+			<system-out>            'message': 'Avaliar promoção ou desconto para acelerar a saída.',</system-out>
+		</testcase>
+		<testcase name="Mutant #85" file="core/services.py" line="68">
+			<system-out>            'reason': f'Produto vence em {days_to_expire} dia(s).',</system-out>
+		</testcase>
+		<testcase name="Mutant #86" file="core/services.py" line="68">
+			<system-out>            'reason': f'Produto vence em {days_to_expire} dia(s).',</system-out>
+		</testcase>
+		<testcase name="Mutant #87" file="core/services.py" line="74">
+			<system-out>    recommendations = []</system-out>
+		</testcase>
+		<testcase name="Mutant #88" file="core/services.py" line="75">
+			<system-out>    restock = _restock_recommendation(product, snapshot, velocity)</system-out>
+		</testcase>
+		<testcase name="Mutant #89" file="core/services.py" line="76">
+			<system-out>    if restock is not None:</system-out>
+		</testcase>
+		<testcase name="Mutant #90" file="core/services.py" line="79">
+			<system-out>    if product.id not in sold_ids and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #91" file="core/services.py" line="79">
+			<system-out>    if product.id not in sold_ids and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #92" file="core/services.py" line="79">
+			<system-out>    if product.id not in sold_ids and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #93" file="core/services.py" line="79">
+			<system-out>    if product.id not in sold_ids and product.stock &gt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #94" file="core/services.py" line="81">
+			<system-out>            'type': 'baixa movimentação', 'priority': 'baixa',</system-out>
+		</testcase>
+		<testcase name="Mutant #95" file="core/services.py" line="81">
+			<system-out>            'type': 'baixa movimentação', 'priority': 'baixa',</system-out>
+		</testcase>
+		<testcase name="Mutant #96" file="core/services.py" line="81">
+			<system-out>            'type': 'baixa movimentação', 'priority': 'baixa',</system-out>
+		</testcase>
+		<testcase name="Mutant #97" file="core/services.py" line="81">
+			<system-out>            'type': 'baixa movimentação', 'priority': 'baixa',</system-out>
+		</testcase>
+		<testcase name="Mutant #98" file="core/services.py" line="82">
+			<system-out>            'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #99" file="core/services.py" line="82">
+			<system-out>            'product_id': product.id, 'product': product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #100" file="core/services.py" line="83">
+			<system-out>            'message': 'Reavaliar nova compra e considerar ação promocional.',</system-out>
+		</testcase>
+		<testcase name="Mutant #101" file="core/services.py" line="83">
+			<system-out>            'message': 'Reavaliar nova compra e considerar ação promocional.',</system-out>
+		</testcase>
+		<testcase name="Mutant #102" file="core/services.py" line="84">
+			<system-out>            'reason': 'Nenhuma venda registrada nos últimos 30 dias.',</system-out>
+		</testcase>
+		<testcase name="Mutant #103" file="core/services.py" line="84">
+			<system-out>            'reason': 'Nenhuma venda registrada nos últimos 30 dias.',</system-out>
+		</testcase>
+		<testcase name="Mutant #104" file="core/services.py" line="90">
+			<system-out>    today = timezone.localdate()</system-out>
+		</testcase>
+		<testcase name="Mutant #105" file="core/services.py" line="91">
+			<system-out>    last_30_days = timezone.now() - timedelta(days=30)</system-out>
+		</testcase>
+		<testcase name="Mutant #106" file="core/services.py" line="91">
+			<system-out>    last_30_days = timezone.now() - timedelta(days=30)</system-out>
+		</testcase>
+		<testcase name="Mutant #107" file="core/services.py" line="91">
+			<system-out>    last_30_days = timezone.now() - timedelta(days=30)</system-out>
+		</testcase>
+		<testcase name="Mutant #108" file="core/services.py" line="92">
+			<system-out>    expiration_limit = today + timedelta(days=15)</system-out>
+		</testcase>
+		<testcase name="Mutant #109" file="core/services.py" line="92">
+			<system-out>    expiration_limit = today + timedelta(days=15)</system-out>
+		</testcase>
+		<testcase name="Mutant #110" file="core/services.py" line="92">
+			<system-out>    expiration_limit = today + timedelta(days=15)</system-out>
+		</testcase>
+		<testcase name="Mutant #111" file="core/services.py" line="94">
+			<system-out>    sales_30 = Sale.objects.filter(created_at__gte=last_30_days, canceled_at__isnull=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #112" file="core/services.py" line="94">
+			<system-out>    sales_30 = Sale.objects.filter(created_at__gte=last_30_days, canceled_at__isnull=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #113" file="core/services.py" line="96">
+			<system-out>                                       sale__canceled_at__isnull=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #114" file="core/services.py" line="96">
+			<system-out>                                       sale__canceled_at__isnull=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #115" file="core/services.py" line="99">
+			<system-out>        F(&quot;quantity&quot;) * F(&quot;unit_price&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #116" file="core/services.py" line="99">
+			<system-out>        F(&quot;quantity&quot;) * F(&quot;unit_price&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #117" file="core/services.py" line="99">
+			<system-out>        F(&quot;quantity&quot;) * F(&quot;unit_price&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #118" file="core/services.py" line="101">
+			<failure type="failure" message="bad_survived">--- core/services.py
++++ core/services.py
+@@ -98,7 +98,7 @@
+     revenue_expression = ExpressionWrapper(
+         F(&quot;quantity&quot;) * F(&quot;unit_price&quot;),
+         output_field=DecimalField(
+-            max_digits=14,
++            max_digits=15,
+             decimal_places=2,
+         ),
+     )
+</failure>
+			<system-out>            max_digits=14,</system-out>
+		</testcase>
+		<testcase name="Mutant #119" file="core/services.py" line="102">
+			<failure type="failure" message="bad_survived">--- core/services.py
++++ core/services.py
+@@ -99,7 +99,7 @@
+         F(&quot;quantity&quot;) * F(&quot;unit_price&quot;),
+         output_field=DecimalField(
+             max_digits=14,
+-            decimal_places=2,
++            decimal_places=3,
+         ),
+     )
+ 
+</failure>
+			<system-out>            decimal_places=2,</system-out>
+		</testcase>
+		<testcase name="Mutant #120" file="core/services.py" line="104">
+			<system-out>    )</system-out>
+		</testcase>
+		<testcase name="Mutant #121" file="core/services.py" line="109">
+			<system-out>            Decimal(&quot;0&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #122" file="core/services.py" line="111">
+			<system-out>    )[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #123" file="core/services.py" line="111">
+			<system-out>    )[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #124" file="core/services.py" line="115">
+			<system-out>            Sum(&quot;discount&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #125" file="core/services.py" line="116">
+			<system-out>            Decimal(&quot;0&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #126" file="core/services.py" line="118">
+			<system-out>    )[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #127" file="core/services.py" line="118">
+			<system-out>    )[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #128" file="core/services.py" line="123">
+			<system-out>    )</system-out>
+		</testcase>
+		<testcase name="Mutant #129" file="core/services.py" line="127">
+			<system-out>            &quot;product_id&quot;,</system-out>
+		</testcase>
+		<testcase name="Mutant #130" file="core/services.py" line="128">
+			<system-out>            &quot;product__name&quot;,</system-out>
+		</testcase>
+		<testcase name="Mutant #131" file="core/services.py" line="130">
+			<system-out>        .annotate(quantity_sold=Sum(&quot;quantity&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #132" file="core/services.py" line="131">
+			<system-out>        .order_by(&quot;-quantity_sold&quot;)[:5]</system-out>
+		</testcase>
+		<testcase name="Mutant #133" file="core/services.py" line="131">
+			<system-out>        .order_by(&quot;-quantity_sold&quot;)[:5]</system-out>
+		</testcase>
+		<testcase name="Mutant #134" file="core/services.py" line="132">
+			<system-out>    )</system-out>
+		</testcase>
+		<testcase name="Mutant #135" file="core/services.py" line="134">
+			<system-out>    active_products = list(Product.objects.filter(active=True).prefetch_related('lots'))</system-out>
+		</testcase>
+		<testcase name="Mutant #136" file="core/services.py" line="134">
+			<system-out>    active_products = list(Product.objects.filter(active=True).prefetch_related('lots'))</system-out>
+		</testcase>
+		<testcase name="Mutant #137" file="core/services.py" line="134">
+			<system-out>    active_products = list(Product.objects.filter(active=True).prefetch_related('lots'))</system-out>
+		</testcase>
+		<testcase name="Mutant #138" file="core/services.py" line="135">
+			<system-out>    snapshots = {p.pk: stock_snapshot(p, today) for p in active_products}</system-out>
+		</testcase>
+		<testcase name="Mutant #139" file="core/services.py" line="136">
+			<system-out>    low_stock = [p for p in active_products if snapshots[p.pk]['available_stock'] &lt;= p.minimum_stock]</system-out>
+		</testcase>
+		<testcase name="Mutant #140" file="core/services.py" line="136">
+			<system-out>    low_stock = [p for p in active_products if snapshots[p.pk]['available_stock'] &lt;= p.minimum_stock]</system-out>
+		</testcase>
+		<testcase name="Mutant #141" file="core/services.py" line="136">
+			<system-out>    low_stock = [p for p in active_products if snapshots[p.pk]['available_stock'] &lt;= p.minimum_stock]</system-out>
+		</testcase>
+		<testcase name="Mutant #142" file="core/services.py" line="137">
+			<system-out>    low_stock.sort(key=lambda p: snapshots[p.pk]['available_stock'])</system-out>
+		</testcase>
+		<testcase name="Mutant #143" file="core/services.py" line="137">
+			<system-out>    low_stock.sort(key=lambda p: snapshots[p.pk]['available_stock'])</system-out>
+		</testcase>
+		<testcase name="Mutant #144" file="core/services.py" line="139">
+			<system-out>    all_active = [p for p in active_products if p.stock &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #145" file="core/services.py" line="139">
+			<system-out>    all_active = [p for p in active_products if p.stock &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #146" file="core/services.py" line="139">
+			<system-out>    all_active = [p for p in active_products if p.stock &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #147" file="core/services.py" line="140">
+			<system-out>    expired = [p for p in all_active if snapshots[p.pk]['expired_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #148" file="core/services.py" line="140">
+			<system-out>    expired = [p for p in all_active if snapshots[p.pk]['expired_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #149" file="core/services.py" line="140">
+			<system-out>    expired = [p for p in all_active if snapshots[p.pk]['expired_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #150" file="core/services.py" line="140">
+			<system-out>    expired = [p for p in all_active if snapshots[p.pk]['expired_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #151" file="core/services.py" line="141">
+			<system-out>    expiring = [p for p in all_active if snapshots[p.pk]['expiring_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #152" file="core/services.py" line="141">
+			<system-out>    expiring = [p for p in all_active if snapshots[p.pk]['expiring_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #153" file="core/services.py" line="141">
+			<system-out>    expiring = [p for p in all_active if snapshots[p.pk]['expiring_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #154" file="core/services.py" line="141">
+			<system-out>    expiring = [p for p in all_active if snapshots[p.pk]['expiring_units'] &gt; 0]</system-out>
+		</testcase>
+		<testcase name="Mutant #155" file="core/services.py" line="142">
+			<system-out>    expired.sort(key=lambda p: snapshots[p.pk]['nearest_expiration'] or today)</system-out>
+		</testcase>
+		<testcase name="Mutant #156" file="core/services.py" line="142">
+			<system-out>    expired.sort(key=lambda p: snapshots[p.pk]['nearest_expiration'] or today)</system-out>
+		</testcase>
+		<testcase name="Mutant #157" file="core/services.py" line="142">
+			<system-out>    expired.sort(key=lambda p: snapshots[p.pk]['nearest_expiration'] or today)</system-out>
+		</testcase>
+		<testcase name="Mutant #158" file="core/services.py" line="143">
+			<system-out>    expiring.sort(key=lambda p: snapshots[p.pk]['nearest_expiration'] or today)</system-out>
+		</testcase>
+		<testcase name="Mutant #159" file="core/services.py" line="143">
+			<system-out>    expiring.sort(key=lambda p: snapshots[p.pk]['nearest_expiration'] or today)</system-out>
+		</testcase>
+		<testcase name="Mutant #160" file="core/services.py" line="143">
+			<system-out>    expiring.sort(key=lambda p: snapshots[p.pk]['nearest_expiration'] or today)</system-out>
+		</testcase>
+		<testcase name="Mutant #161" file="core/services.py" line="145">
+			<system-out>    sold_ids = set(items_30.values_list(&quot;product_id&quot;, flat=True).distinct())</system-out>
+		</testcase>
+		<testcase name="Mutant #162" file="core/services.py" line="145">
+			<system-out>    sold_ids = set(items_30.values_list(&quot;product_id&quot;, flat=True).distinct())</system-out>
+		</testcase>
+		<testcase name="Mutant #163" file="core/services.py" line="145">
+			<system-out>    sold_ids = set(items_30.values_list(&quot;product_id&quot;, flat=True).distinct())</system-out>
+		</testcase>
+		<testcase name="Mutant #164" file="core/services.py" line="149">
+			<system-out>            active=True,</system-out>
+		</testcase>
+		<testcase name="Mutant #165" file="core/services.py" line="150">
+			<system-out>            stock__gt=0,</system-out>
+		</testcase>
+		<testcase name="Mutant #166" file="core/services.py" line="152">
+			<system-out>        .exclude(id__in=sold_ids)[:10]</system-out>
+		</testcase>
+		<testcase name="Mutant #167" file="core/services.py" line="153">
+			<system-out>    )</system-out>
+		</testcase>
+		<testcase name="Mutant #168" file="core/services.py" line="156">
+			<system-out>        row[&quot;product_id&quot;]: row[&quot;qty&quot;] / 30</system-out>
+		</testcase>
+		<testcase name="Mutant #169" file="core/services.py" line="156">
+			<system-out>        row[&quot;product_id&quot;]: row[&quot;qty&quot;] / 30</system-out>
+		</testcase>
+		<testcase name="Mutant #170" file="core/services.py" line="156">
+			<system-out>        row[&quot;product_id&quot;]: row[&quot;qty&quot;] / 30</system-out>
+		</testcase>
+		<testcase name="Mutant #171" file="core/services.py" line="156">
+			<system-out>        row[&quot;product_id&quot;]: row[&quot;qty&quot;] / 30</system-out>
+		</testcase>
+		<testcase name="Mutant #172" file="core/services.py" line="158">
+			<system-out>            &quot;product_id&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #173" file="core/services.py" line="159">
+			<system-out>        ).annotate(qty=Sum(&quot;quantity&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #174" file="core/services.py" line="160">
+			<system-out>    }</system-out>
+		</testcase>
+		<testcase name="Mutant #175" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #176" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #177" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #178" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #179" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #180" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #181" file="core/services.py" line="163">
+			<system-out>    chart_dates = [today - timedelta(days=offset) for offset in range(6, -1, -1)]</system-out>
+		</testcase>
+		<testcase name="Mutant #182" file="core/services.py" line="165">
+			<system-out>        row[&quot;day&quot;]: row[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #183" file="core/services.py" line="165">
+			<system-out>        row[&quot;day&quot;]: row[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #184" file="core/services.py" line="166">
+			<system-out>        for row in items_30.filter(sale__created_at__date__gte=chart_dates[0])</system-out>
+		</testcase>
+		<testcase name="Mutant #185" file="core/services.py" line="167">
+			<system-out>        .annotate(day=TruncDate(&quot;sale__created_at&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #186" file="core/services.py" line="168">
+			<system-out>        .values(&quot;day&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #187" file="core/services.py" line="170">
+			<system-out>    }</system-out>
+		</testcase>
+		<testcase name="Mutant #188" file="core/services.py" line="172">
+			<system-out>        row[&quot;day&quot;]: row[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #189" file="core/services.py" line="172">
+			<system-out>        row[&quot;day&quot;]: row[&quot;value&quot;]</system-out>
+		</testcase>
+		<testcase name="Mutant #190" file="core/services.py" line="173">
+			<system-out>        for row in sales_30.filter(created_at__date__gte=chart_dates[0])</system-out>
+		</testcase>
+		<testcase name="Mutant #191" file="core/services.py" line="174">
+			<system-out>        .annotate(day=TruncDate(&quot;created_at&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #192" file="core/services.py" line="175">
+			<system-out>        .values(&quot;day&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #193" file="core/services.py" line="176">
+			<system-out>        .annotate(value=Sum(&quot;discount&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #194" file="core/services.py" line="177">
+			<system-out>    }</system-out>
+		</testcase>
+		<testcase name="Mutant #195" file="core/services.py" line="180">
+			<system-out>            &quot;date&quot;: day.isoformat(),</system-out>
+		</testcase>
+		<testcase name="Mutant #196" file="core/services.py" line="181">
+			<system-out>            &quot;revenue&quot;: calculate_revenue(</system-out>
+		</testcase>
+		<testcase name="Mutant #197" file="core/services.py" line="182">
+			<system-out>                daily_gross.get(day, Decimal(&quot;0&quot;)),</system-out>
+		</testcase>
+		<testcase name="Mutant #198" file="core/services.py" line="183">
+			<system-out>                daily_discounts.get(day, Decimal(&quot;0&quot;)),</system-out>
+		</testcase>
+		<testcase name="Mutant #199" file="core/services.py" line="187">
+			<system-out>    ]</system-out>
+		</testcase>
+		<testcase name="Mutant #200" file="core/services.py" line="189">
+			<system-out>    recommendations = []</system-out>
+		</testcase>
+		<testcase name="Mutant #201" file="core/services.py" line="192">
+			<system-out>            product, snapshots[product.pk], float(velocity_rows.get(product.id, 0)),</system-out>
+		</testcase>
+		<testcase name="Mutant #202" file="core/services.py" line="196">
+			<system-out>    sales_count = sales_30.count()</system-out>
+		</testcase>
+		<testcase name="Mutant #203" file="core/services.py" line="198">
+			<system-out>        &quot;alta&quot;: 0,</system-out>
+		</testcase>
+		<testcase name="Mutant #204" file="core/services.py" line="198">
+			<system-out>        &quot;alta&quot;: 0,</system-out>
+		</testcase>
+		<testcase name="Mutant #205" file="core/services.py" line="199">
+			<system-out>        PRIORITY_MEDIUM: 1,</system-out>
+		</testcase>
+		<testcase name="Mutant #206" file="core/services.py" line="200">
+			<system-out>        &quot;baixa&quot;: 2,</system-out>
+		</testcase>
+		<testcase name="Mutant #207" file="core/services.py" line="200">
+			<failure type="failure" message="bad_survived">--- core/services.py
++++ core/services.py
+@@ -197,7 +197,7 @@
+     priority_order = {
+         &quot;alta&quot;: 0,
+         PRIORITY_MEDIUM: 1,
+-        &quot;baixa&quot;: 2,
++        &quot;baixa&quot;: 3,
+     }
+ 
+     recommendations.sort(
+</failure>
+			<system-out>        &quot;baixa&quot;: 2,</system-out>
+		</testcase>
+		<testcase name="Mutant #208" file="core/services.py" line="201">
+			<system-out>    }</system-out>
+		</testcase>
+		<testcase name="Mutant #209" file="core/services.py" line="204">
+			<system-out>        key=lambda x: priority_order[x[&quot;priority&quot;]]</system-out>
+		</testcase>
+		<testcase name="Mutant #210" file="core/services.py" line="204">
+			<system-out>        key=lambda x: priority_order[x[&quot;priority&quot;]]</system-out>
+		</testcase>
+		<testcase name="Mutant #211" file="core/services.py" line="208">
+			<system-out>        &quot;period_days&quot;: 30,</system-out>
+		</testcase>
+		<testcase name="Mutant #212" file="core/services.py" line="208">
+			<system-out>        &quot;period_days&quot;: 30,</system-out>
+		</testcase>
+		<testcase name="Mutant #213" file="core/services.py" line="209">
+			<system-out>        &quot;summary&quot;: {</system-out>
+		</testcase>
+		<testcase name="Mutant #214" file="core/services.py" line="210">
+			<system-out>            &quot;revenue&quot;: revenue,</system-out>
+		</testcase>
+		<testcase name="Mutant #215" file="core/services.py" line="211">
+			<system-out>            &quot;gross_revenue&quot;: gross_revenue,</system-out>
+		</testcase>
+		<testcase name="Mutant #216" file="core/services.py" line="212">
+			<system-out>            &quot;discounts&quot;: discounts,</system-out>
+		</testcase>
+		<testcase name="Mutant #217" file="core/services.py" line="213">
+			<system-out>            &quot;average_ticket&quot;: revenue / sales_count if sales_count else Decimal(&quot;0&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #218" file="core/services.py" line="213">
+			<system-out>            &quot;average_ticket&quot;: revenue / sales_count if sales_count else Decimal(&quot;0&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #219" file="core/services.py" line="213">
+			<system-out>            &quot;average_ticket&quot;: revenue / sales_count if sales_count else Decimal(&quot;0&quot;),</system-out>
+		</testcase>
+		<testcase name="Mutant #220" file="core/services.py" line="214">
+			<system-out>            &quot;sales_count&quot;: sales_count,</system-out>
+		</testcase>
+		<testcase name="Mutant #221" file="core/services.py" line="215">
+			<system-out>            &quot;products_count&quot;: len(active_products),</system-out>
+		</testcase>
+		<testcase name="Mutant #222" file="core/services.py" line="216">
+			<system-out>            &quot;low_stock_count&quot;: len(low_stock),</system-out>
+		</testcase>
+		<testcase name="Mutant #223" file="core/services.py" line="217">
+			<system-out>            &quot;expiring_count&quot;: len(expiring),</system-out>
+		</testcase>
+		<testcase name="Mutant #224" file="core/services.py" line="218">
+			<system-out>            &quot;expired_count&quot;: len(expired),</system-out>
+		</testcase>
+		<testcase name="Mutant #225" file="core/services.py" line="220">
+			<system-out>        &quot;top_products&quot;: top_products,</system-out>
+		</testcase>
+		<testcase name="Mutant #226" file="core/services.py" line="221">
+			<system-out>        &quot;daily_revenue&quot;: daily_revenue,</system-out>
+		</testcase>
+		<testcase name="Mutant #227" file="core/services.py" line="222">
+			<system-out>        &quot;expired&quot;: [</system-out>
+		</testcase>
+		<testcase name="Mutant #228" file="core/services.py" line="223">
+			<system-out>            {&quot;id&quot;: p.id, &quot;name&quot;: p.name, &quot;stock&quot;: p.stock, &quot;expiration_date&quot;: snapshots[p.pk][&quot;nearest_expiration&quot;]}</system-out>
+		</testcase>
+		<testcase name="Mutant #229" file="core/services.py" line="223">
+			<system-out>            {&quot;id&quot;: p.id, &quot;name&quot;: p.name, &quot;stock&quot;: p.stock, &quot;expiration_date&quot;: snapshots[p.pk][&quot;nearest_expiration&quot;]}</system-out>
+		</testcase>
+		<testcase name="Mutant #230" file="core/services.py" line="223">
+			<system-out>            {&quot;id&quot;: p.id, &quot;name&quot;: p.name, &quot;stock&quot;: p.stock, &quot;expiration_date&quot;: snapshots[p.pk][&quot;nearest_expiration&quot;]}</system-out>
+		</testcase>
+		<testcase name="Mutant #231" file="core/services.py" line="223">
+			<system-out>            {&quot;id&quot;: p.id, &quot;name&quot;: p.name, &quot;stock&quot;: p.stock, &quot;expiration_date&quot;: snapshots[p.pk][&quot;nearest_expiration&quot;]}</system-out>
+		</testcase>
+		<testcase name="Mutant #232" file="core/services.py" line="223">
+			<system-out>            {&quot;id&quot;: p.id, &quot;name&quot;: p.name, &quot;stock&quot;: p.stock, &quot;expiration_date&quot;: snapshots[p.pk][&quot;nearest_expiration&quot;]}</system-out>
+		</testcase>
+		<testcase name="Mutant #233" file="core/services.py" line="224">
+			<system-out>            for p in expired[:10]</system-out>
+		</testcase>
+		<testcase name="Mutant #234" file="core/services.py" line="226">
+			<system-out>        &quot;low_stock&quot;: [</system-out>
+		</testcase>
+		<testcase name="Mutant #235" file="core/services.py" line="228">
+			<system-out>                &quot;id&quot;: product.id,</system-out>
+		</testcase>
+		<testcase name="Mutant #236" file="core/services.py" line="229">
+			<system-out>                &quot;name&quot;: product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #237" file="core/services.py" line="230">
+			<system-out>                &quot;stock&quot;: product.stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #238" file="core/services.py" line="231">
+			<system-out>                &quot;available_stock&quot;: snapshots[product.pk][&quot;available_stock&quot;],</system-out>
+		</testcase>
+		<testcase name="Mutant #239" file="core/services.py" line="231">
+			<system-out>                &quot;available_stock&quot;: snapshots[product.pk][&quot;available_stock&quot;],</system-out>
+		</testcase>
+		<testcase name="Mutant #240" file="core/services.py" line="232">
+			<system-out>                &quot;minimum_stock&quot;: product.minimum_stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #241" file="core/services.py" line="234">
+			<system-out>            for product in low_stock[:10]</system-out>
+		</testcase>
+		<testcase name="Mutant #242" file="core/services.py" line="236">
+			<system-out>        &quot;expiring&quot;: [</system-out>
+		</testcase>
+		<testcase name="Mutant #243" file="core/services.py" line="238">
+			<system-out>                &quot;id&quot;: product.id,</system-out>
+		</testcase>
+		<testcase name="Mutant #244" file="core/services.py" line="239">
+			<system-out>                &quot;name&quot;: product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #245" file="core/services.py" line="240">
+			<system-out>                &quot;stock&quot;: product.stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #246" file="core/services.py" line="241">
+			<system-out>                &quot;expiration_date&quot;: snapshots[product.pk][&quot;nearest_expiration&quot;],</system-out>
+		</testcase>
+		<testcase name="Mutant #247" file="core/services.py" line="241">
+			<system-out>                &quot;expiration_date&quot;: snapshots[product.pk][&quot;nearest_expiration&quot;],</system-out>
+		</testcase>
+		<testcase name="Mutant #248" file="core/services.py" line="243">
+			<system-out>            for product in expiring[:10]</system-out>
+		</testcase>
+		<testcase name="Mutant #249" file="core/services.py" line="245">
+			<system-out>        &quot;stagnant&quot;: [</system-out>
+		</testcase>
+		<testcase name="Mutant #250" file="core/services.py" line="247">
+			<system-out>                &quot;id&quot;: product.id,</system-out>
+		</testcase>
+		<testcase name="Mutant #251" file="core/services.py" line="248">
+			<system-out>                &quot;name&quot;: product.name,</system-out>
+		</testcase>
+		<testcase name="Mutant #252" file="core/services.py" line="249">
+			<system-out>                &quot;stock&quot;: product.stock,</system-out>
+		</testcase>
+		<testcase name="Mutant #253" file="core/services.py" line="253">
+			<system-out>        &quot;recommendations&quot;: recommendations[:20],</system-out>
+		</testcase>
+		<testcase name="Mutant #254" file="core/services.py" line="253">
+			<system-out>        &quot;recommendations&quot;: recommendations[:20],</system-out>
+		</testcase>
+		<testcase name="Mutant #255" file="core/stock_lots.py" line="13">
+			<system-out>    today = today or timezone.localdate()</system-out>
+		</testcase>
+		<testcase name="Mutant #256" file="core/stock_lots.py" line="13">
+			<system-out>    today = today or timezone.localdate()</system-out>
+		</testcase>
+		<testcase name="Mutant #257" file="core/stock_lots.py" line="14">
+			<system-out>    lots = list(product.lots.all())</system-out>
+		</testcase>
+		<testcase name="Mutant #258" file="core/stock_lots.py" line="15">
+			<system-out>    tracked = sum(lot.quantity for lot in lots)</system-out>
+		</testcase>
+		<testcase name="Mutant #259" file="core/stock_lots.py" line="16">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #260" file="core/stock_lots.py" line="16">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #261" file="core/stock_lots.py" line="16">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #262" file="core/stock_lots.py" line="17">
+			<system-out>    valid_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #263" file="core/stock_lots.py" line="17">
+			<system-out>    valid_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #264" file="core/stock_lots.py" line="17">
+			<system-out>    valid_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #265" file="core/stock_lots.py" line="17">
+			<system-out>    valid_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #266" file="core/stock_lots.py" line="17">
+			<system-out>    valid_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #267" file="core/stock_lots.py" line="18">
+			<system-out>    available = valid_legacy + sum(lot.quantity for lot in lots if lot.expiration_date is None or lot.expiration_date &gt;= today)</system-out>
+		</testcase>
+		<testcase name="Mutant #268" file="core/stock_lots.py" line="18">
+			<system-out>    available = valid_legacy + sum(lot.quantity for lot in lots if lot.expiration_date is None or lot.expiration_date &gt;= today)</system-out>
+		</testcase>
+		<testcase name="Mutant #269" file="core/stock_lots.py" line="18">
+			<system-out>    available = valid_legacy + sum(lot.quantity for lot in lots if lot.expiration_date is None or lot.expiration_date &gt;= today)</system-out>
+		</testcase>
+		<testcase name="Mutant #270" file="core/stock_lots.py" line="18">
+			<system-out>    available = valid_legacy + sum(lot.quantity for lot in lots if lot.expiration_date is None or lot.expiration_date &gt;= today)</system-out>
+		</testcase>
+		<testcase name="Mutant #271" file="core/stock_lots.py" line="18">
+			<system-out>    available = valid_legacy + sum(lot.quantity for lot in lots if lot.expiration_date is None or lot.expiration_date &gt;= today)</system-out>
+		</testcase>
+		<testcase name="Mutant #272" file="core/stock_lots.py" line="19">
+			<system-out>    expired = (legacy - valid_legacy) + sum(lot.quantity for lot in lots if lot.expiration_date is not None and lot.expiration_date &lt; today)</system-out>
+		</testcase>
+		<testcase name="Mutant #273" file="core/stock_lots.py" line="19">
+			<system-out>    expired = (legacy - valid_legacy) + sum(lot.quantity for lot in lots if lot.expiration_date is not None and lot.expiration_date &lt; today)</system-out>
+		</testcase>
+		<testcase name="Mutant #274" file="core/stock_lots.py" line="19">
+			<system-out>    expired = (legacy - valid_legacy) + sum(lot.quantity for lot in lots if lot.expiration_date is not None and lot.expiration_date &lt; today)</system-out>
+		</testcase>
+		<testcase name="Mutant #275" file="core/stock_lots.py" line="19">
+			<system-out>    expired = (legacy - valid_legacy) + sum(lot.quantity for lot in lots if lot.expiration_date is not None and lot.expiration_date &lt; today)</system-out>
+		</testcase>
+		<testcase name="Mutant #276" file="core/stock_lots.py" line="19">
+			<system-out>    expired = (legacy - valid_legacy) + sum(lot.quantity for lot in lots if lot.expiration_date is not None and lot.expiration_date &lt; today)</system-out>
+		</testcase>
+		<testcase name="Mutant #277" file="core/stock_lots.py" line="19">
+			<system-out>    expired = (legacy - valid_legacy) + sum(lot.quantity for lot in lots if lot.expiration_date is not None and lot.expiration_date &lt; today)</system-out>
+		</testcase>
+		<testcase name="Mutant #278" file="core/stock_lots.py" line="20">
+			<system-out>    limit = today + timedelta(days=15)</system-out>
+		</testcase>
+		<testcase name="Mutant #279" file="core/stock_lots.py" line="20">
+			<system-out>    limit = today + timedelta(days=15)</system-out>
+		</testcase>
+		<testcase name="Mutant #280" file="core/stock_lots.py" line="20">
+			<system-out>    limit = today + timedelta(days=15)</system-out>
+		</testcase>
+		<testcase name="Mutant #281" file="core/stock_lots.py" line="21">
+			<system-out>    expiring = (legacy if product.expiration_date and today &lt;= product.expiration_date &lt;= limit else 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #282" file="core/stock_lots.py" line="21">
+			<system-out>    expiring = (legacy if product.expiration_date and today &lt;= product.expiration_date &lt;= limit else 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #283" file="core/stock_lots.py" line="21">
+			<system-out>    expiring = (legacy if product.expiration_date and today &lt;= product.expiration_date &lt;= limit else 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #284" file="core/stock_lots.py" line="21">
+			<system-out>    expiring = (legacy if product.expiration_date and today &lt;= product.expiration_date &lt;= limit else 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #285" file="core/stock_lots.py" line="21">
+			<system-out>    expiring = (legacy if product.expiration_date and today &lt;= product.expiration_date &lt;= limit else 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #286" file="core/stock_lots.py" line="22">
+			<system-out>    expiring += sum(lot.quantity for lot in lots if lot.expiration_date is not None and today &lt;= lot.expiration_date &lt;= limit)</system-out>
+		</testcase>
+		<testcase name="Mutant #287" file="core/stock_lots.py" line="22">
+			<system-out>    expiring += sum(lot.quantity for lot in lots if lot.expiration_date is not None and today &lt;= lot.expiration_date &lt;= limit)</system-out>
+		</testcase>
+		<testcase name="Mutant #288" file="core/stock_lots.py" line="22">
+			<system-out>    expiring += sum(lot.quantity for lot in lots if lot.expiration_date is not None and today &lt;= lot.expiration_date &lt;= limit)</system-out>
+		</testcase>
+		<testcase name="Mutant #289" file="core/stock_lots.py" line="22">
+			<system-out>    expiring += sum(lot.quantity for lot in lots if lot.expiration_date is not None and today &lt;= lot.expiration_date &lt;= limit)</system-out>
+		</testcase>
+		<testcase name="Mutant #290" file="core/stock_lots.py" line="22">
+			<system-out>    expiring += sum(lot.quantity for lot in lots if lot.expiration_date is not None and today &lt;= lot.expiration_date &lt;= limit)</system-out>
+		</testcase>
+		<testcase name="Mutant #291" file="core/stock_lots.py" line="22">
+			<system-out>    expiring += sum(lot.quantity for lot in lots if lot.expiration_date is not None and today &lt;= lot.expiration_date &lt;= limit)</system-out>
+		</testcase>
+		<testcase name="Mutant #292" file="core/stock_lots.py" line="23">
+			<system-out>    dates = ([product.expiration_date] if legacy and product.expiration_date else []) + [lot.expiration_date for lot in lots if lot.quantity and lot.expiration_date]</system-out>
+		</testcase>
+		<testcase name="Mutant #293" file="core/stock_lots.py" line="23">
+			<system-out>    dates = ([product.expiration_date] if legacy and product.expiration_date else []) + [lot.expiration_date for lot in lots if lot.quantity and lot.expiration_date]</system-out>
+		</testcase>
+		<testcase name="Mutant #294" file="core/stock_lots.py" line="23">
+			<system-out>    dates = ([product.expiration_date] if legacy and product.expiration_date else []) + [lot.expiration_date for lot in lots if lot.quantity and lot.expiration_date]</system-out>
+		</testcase>
+		<testcase name="Mutant #295" file="core/stock_lots.py" line="23">
+			<system-out>    dates = ([product.expiration_date] if legacy and product.expiration_date else []) + [lot.expiration_date for lot in lots if lot.quantity and lot.expiration_date]</system-out>
+		</testcase>
+		<testcase name="Mutant #296" file="core/stock_lots.py" line="26">
+			<system-out>    inventory_value = sum((lot.unit_cost * lot.quantity for lot in lots), product.purchase_price * legacy)</system-out>
+		</testcase>
+		<testcase name="Mutant #297" file="core/stock_lots.py" line="26">
+			<system-out>    inventory_value = sum((lot.unit_cost * lot.quantity for lot in lots), product.purchase_price * legacy)</system-out>
+		</testcase>
+		<testcase name="Mutant #298" file="core/stock_lots.py" line="26">
+			<system-out>    inventory_value = sum((lot.unit_cost * lot.quantity for lot in lots), product.purchase_price * legacy)</system-out>
+		</testcase>
+		<testcase name="Mutant #299" file="core/stock_lots.py" line="28">
+			<system-out>        (product.purchase_price * (legacy - valid_legacy)) +</system-out>
+		</testcase>
+		<testcase name="Mutant #300" file="core/stock_lots.py" line="28">
+			<system-out>        (product.purchase_price * (legacy - valid_legacy)) +</system-out>
+		</testcase>
+		<testcase name="Mutant #301" file="core/stock_lots.py" line="28">
+			<system-out>        (product.purchase_price * (legacy - valid_legacy)) +</system-out>
+		</testcase>
+		<testcase name="Mutant #302" file="core/stock_lots.py" line="29">
+			<system-out>        sum((lot.unit_cost * lot.quantity for lot in lots</system-out>
+		</testcase>
+		<testcase name="Mutant #303" file="core/stock_lots.py" line="30">
+			<system-out>             if lot.expiration_date is not None and lot.expiration_date &lt; today), product.purchase_price * 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #304" file="core/stock_lots.py" line="30">
+			<system-out>             if lot.expiration_date is not None and lot.expiration_date &lt; today), product.purchase_price * 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #305" file="core/stock_lots.py" line="30">
+			<system-out>             if lot.expiration_date is not None and lot.expiration_date &lt; today), product.purchase_price * 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #306" file="core/stock_lots.py" line="30">
+			<system-out>             if lot.expiration_date is not None and lot.expiration_date &lt; today), product.purchase_price * 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #307" file="core/stock_lots.py" line="30">
+			<system-out>             if lot.expiration_date is not None and lot.expiration_date &lt; today), product.purchase_price * 0)</system-out>
+		</testcase>
+		<testcase name="Mutant #308" file="core/stock_lots.py" line="31">
+			<system-out>    )</system-out>
+		</testcase>
+		<testcase name="Mutant #309" file="core/stock_lots.py" line="33">
+			<system-out>        'inventory_value': inventory_value, 'expired_stock_value': expired_stock_value,</system-out>
+		</testcase>
+		<testcase name="Mutant #310" file="core/stock_lots.py" line="33">
+			<system-out>        'inventory_value': inventory_value, 'expired_stock_value': expired_stock_value,</system-out>
+		</testcase>
+		<testcase name="Mutant #311" file="core/stock_lots.py" line="34">
+			<system-out>        'available_stock': available, 'expired_units': expired, 'expiring_units': expiring,</system-out>
+		</testcase>
+		<testcase name="Mutant #312" file="core/stock_lots.py" line="34">
+			<system-out>        'available_stock': available, 'expired_units': expired, 'expiring_units': expiring,</system-out>
+		</testcase>
+		<testcase name="Mutant #313" file="core/stock_lots.py" line="34">
+			<system-out>        'available_stock': available, 'expired_units': expired, 'expiring_units': expiring,</system-out>
+		</testcase>
+		<testcase name="Mutant #314" file="core/stock_lots.py" line="35">
+			<system-out>        'nearest_expiration': min(dates) if dates else None,</system-out>
+		</testcase>
+		<testcase name="Mutant #315" file="core/stock_lots.py" line="36">
+			<system-out>        'lot_count': sum(1 for lot in lots if lot.quantity &gt; 0),</system-out>
+		</testcase>
+		<testcase name="Mutant #316" file="core/stock_lots.py" line="36">
+			<system-out>        'lot_count': sum(1 for lot in lots if lot.quantity &gt; 0),</system-out>
+		</testcase>
+		<testcase name="Mutant #317" file="core/stock_lots.py" line="36">
+			<system-out>        'lot_count': sum(1 for lot in lots if lot.quantity &gt; 0),</system-out>
+		</testcase>
+		<testcase name="Mutant #318" file="core/stock_lots.py" line="36">
+			<system-out>        'lot_count': sum(1 for lot in lots if lot.quantity &gt; 0),</system-out>
+		</testcase>
+		<testcase name="Mutant #319" file="core/stock_lots.py" line="41">
+			<system-out>    if not sale_only:</system-out>
+		</testcase>
+		<testcase name="Mutant #320" file="core/stock_lots.py" line="44">
+			<system-out>                     if lot.expiration_date is None or lot.expiration_date &gt;= today]</system-out>
+		</testcase>
+		<testcase name="Mutant #321" file="core/stock_lots.py" line="44">
+			<system-out>                     if lot.expiration_date is None or lot.expiration_date &gt;= today]</system-out>
+		</testcase>
+		<testcase name="Mutant #322" file="core/stock_lots.py" line="44">
+			<system-out>                     if lot.expiration_date is None or lot.expiration_date &gt;= today]</system-out>
+		</testcase>
+		<testcase name="Mutant #323" file="core/stock_lots.py" line="44">
+			<system-out>                     if lot.expiration_date is None or lot.expiration_date &gt;= today]</system-out>
+		</testcase>
+		<testcase name="Mutant #324" file="core/stock_lots.py" line="45">
+			<system-out>    eligible_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #325" file="core/stock_lots.py" line="45">
+			<system-out>    eligible_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #326" file="core/stock_lots.py" line="45">
+			<system-out>    eligible_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #327" file="core/stock_lots.py" line="45">
+			<system-out>    eligible_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #328" file="core/stock_lots.py" line="45">
+			<system-out>    eligible_legacy = legacy if not product.expiration_date or product.expiration_date &gt;= today else 0</system-out>
+		</testcase>
+		<testcase name="Mutant #329" file="core/stock_lots.py" line="46">
+			<system-out>    if quantity &gt; eligible_legacy + sum(lot.quantity for lot in eligible_lots):</system-out>
+		</testcase>
+		<testcase name="Mutant #330" file="core/stock_lots.py" line="46">
+			<system-out>    if quantity &gt; eligible_legacy + sum(lot.quantity for lot in eligible_lots):</system-out>
+		</testcase>
+		<testcase name="Mutant #331" file="core/stock_lots.py" line="47">
+			<system-out>        raise serializers.ValidationError({'items': f&quot;Estoque válido insuficiente para '{product.name}'.&quot;})</system-out>
+		</testcase>
+		<testcase name="Mutant #332" file="core/stock_lots.py" line="47">
+			<system-out>        raise serializers.ValidationError({'items': f&quot;Estoque válido insuficiente para '{product.name}'.&quot;})</system-out>
+		</testcase>
+		<testcase name="Mutant #333" file="core/stock_lots.py" line="52">
+			<system-out>    remaining = quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #334" file="core/stock_lots.py" line="53">
+			<system-out>    consumed = []</system-out>
+		</testcase>
+		<testcase name="Mutant #335" file="core/stock_lots.py" line="55">
+			<system-out>        amount = min(remaining, lot.quantity)</system-out>
+		</testcase>
+		<testcase name="Mutant #336" file="core/stock_lots.py" line="58">
+			<system-out>                quantity=F('quantity') - amount</system-out>
+		</testcase>
+		<testcase name="Mutant #337" file="core/stock_lots.py" line="58">
+			<system-out>                quantity=F('quantity') - amount</system-out>
+		</testcase>
+		<testcase name="Mutant #338" file="core/stock_lots.py" line="59">
+			<system-out>            )</system-out>
+		</testcase>
+		<testcase name="Mutant #339" file="core/stock_lots.py" line="60">
+			<system-out>            if not updated:</system-out>
+		</testcase>
+		<testcase name="Mutant #340" file="core/stock_lots.py" line="61">
+			<system-out>                raise serializers.ValidationError({'delta': 'Lote alterado simultaneamente. Tente novamente.'})</system-out>
+		</testcase>
+		<testcase name="Mutant #341" file="core/stock_lots.py" line="61">
+			<system-out>                raise serializers.ValidationError({'delta': 'Lote alterado simultaneamente. Tente novamente.'})</system-out>
+		</testcase>
+		<testcase name="Mutant #342" file="core/stock_lots.py" line="63">
+			<system-out>            remaining -= amount</system-out>
+		</testcase>
+		<testcase name="Mutant #343" file="core/stock_lots.py" line="63">
+			<system-out>            remaining -= amount</system-out>
+		</testcase>
+		<testcase name="Mutant #344" file="core/stock_lots.py" line="64">
+			<system-out>        if remaining == 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #345" file="core/stock_lots.py" line="64">
+			<system-out>        if remaining == 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #346" file="core/stock_lots.py" line="65">
+			<system-out>            break</system-out>
+		</testcase>
+		<testcase name="Mutant #347" file="core/stock_lots.py" line="71">
+			<system-out>    today = timezone.localdate()</system-out>
+		</testcase>
+		<testcase name="Mutant #348" file="core/stock_lots.py" line="73">
+			<system-out>                  key=lambda lot: (lot.expiration_date or date.max,</system-out>
+		</testcase>
+		<testcase name="Mutant #349" file="core/stock_lots.py" line="74">
+			<system-out>                                   0 if lot.receipt_movement_id is None else 1, lot.pk))</system-out>
+		</testcase>
+		<testcase name="Mutant #350" file="core/stock_lots.py" line="74">
+			<system-out>                                   0 if lot.receipt_movement_id is None else 1, lot.pk))</system-out>
+		</testcase>
+		<testcase name="Mutant #351" file="core/stock_lots.py" line="74">
+			<failure type="failure" message="bad_survived">--- core/stock_lots.py
++++ core/stock_lots.py
+@@ -71,7 +71,7 @@
+     today = timezone.localdate()
+     lots = sorted(product.lots.select_for_update().all(),
+                   key=lambda lot: (lot.expiration_date or date.max,
+-                                   0 if lot.receipt_movement_id is None else 1, lot.pk))
++                                   0 if lot.receipt_movement_id is None else 2, lot.pk))
+     tracked = sum(lot.quantity for lot in lots)
+     legacy = max(0, product.stock - tracked)
+     eligible_lots, eligible_legacy = _eligible_stock(
+</failure>
+			<system-out>                                   0 if lot.receipt_movement_id is None else 1, lot.pk))</system-out>
+		</testcase>
+		<testcase name="Mutant #352" file="core/stock_lots.py" line="74">
+			<system-out>                                   0 if lot.receipt_movement_id is None else 1, lot.pk))</system-out>
+		</testcase>
+		<testcase name="Mutant #353" file="core/stock_lots.py" line="74">
+			<system-out>                                   0 if lot.receipt_movement_id is None else 1, lot.pk))</system-out>
+		</testcase>
+		<testcase name="Mutant #354" file="core/stock_lots.py" line="75">
+			<system-out>    tracked = sum(lot.quantity for lot in lots)</system-out>
+		</testcase>
+		<testcase name="Mutant #355" file="core/stock_lots.py" line="76">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #356" file="core/stock_lots.py" line="76">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #357" file="core/stock_lots.py" line="76">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #358" file="core/stock_lots.py" line="79">
+			<system-out>    )</system-out>
+		</testcase>
+		<testcase name="Mutant #359" file="core/stock_lots.py" line="80">
+			<system-out>    consumed, remaining = _consume_available_lots(eligible_lots, quantity)</system-out>
+		</testcase>
+		<testcase name="Mutant #360" file="core/stock_lots.py" line="81">
+			<system-out>    if remaining &gt; eligible_legacy:</system-out>
+		</testcase>
+		<testcase name="Mutant #361" file="core/stock_lots.py" line="82">
+			<system-out>        raise serializers.ValidationError({'delta': 'Saldo disponível insuficiente.'})</system-out>
+		</testcase>
+		<testcase name="Mutant #362" file="core/stock_lots.py" line="82">
+			<system-out>        raise serializers.ValidationError({'delta': 'Saldo disponível insuficiente.'})</system-out>
+		</testcase>
+		<testcase name="Mutant #363" file="core/stock_lots.py" line="88">
+			<system-out>    tracked = sum(lot.quantity for lot in product.lots.select_for_update().all())</system-out>
+		</testcase>
+		<testcase name="Mutant #364" file="core/stock_lots.py" line="89">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #365" file="core/stock_lots.py" line="89">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+		<testcase name="Mutant #366" file="core/stock_lots.py" line="89">
+			<system-out>    legacy = max(0, product.stock - tracked)</system-out>
+		</testcase>
+	</testsuite>
+</testsuites>
+
