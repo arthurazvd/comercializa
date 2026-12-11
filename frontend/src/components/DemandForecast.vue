@@ -1,4 +1,5 @@
 <script setup>
+const emit = defineEmits(['open-help'])
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { api } from '../api'
 import { filterForecastRows, forecastTotals, keepForecastSelection, formatForecastMonth, purchaseScenario } from '../forecastFilters.js'
@@ -72,7 +73,7 @@ watch(() => props.revision, (value, old) => { if(value && old && value !== old) 
       </div>
       <div class="forecast-summary"><div><small>Próximo mês</small><strong>{{ month(data.target_month) }}</strong></div><div><small>Produtos a repor</small><strong>{{ totals.recommendedCount }}</strong></div><div><small>Investimento estimado</small><strong>{{ currency(totals.purchaseCost) }}</strong></div><div><small>Último mês treinado</small><strong>{{ month(data.training_end) }}</strong></div></div>
       <p v-if="data.limited_history" class="forecast-note">{{ data.limited_history }} produto(s) do catálogo sem histórico suficiente para previsão.</p>
-      <p class="forecast-note">Modelos de séries temporais comparados pelo MAE (erro absoluto médio) em meses completos, com RMSE como desempate. Quando há pelo menos 14 meses completos, os modelos sazonais usam o mesmo mês do ano anterior e todos são comparados nos mesmos meses de validação. Um único ciclo anual não comprova sazonalidade; poucos meses de validação reduzem a confiança. Compras cobrem o restante do mês atual e o próximo mês. Estimativas não garantem lucro nem executam pedidos.</p>
+      <p class="forecast-note">Previsão baseada no histórico de vendas. <button type="button" class="forecast-detail" @click="emit('open-help')">Como funciona</button></p>
       <div class="forecast-visual-grid">
         <section class="forecast-visual"><div class="panel-heading"><div><h3>Vendas e previsão</h3><p>{{graphProduct?.name || 'Sem histórico'}}</p></div><select aria-label="Produto do gráfico" :value="graphProduct?.id" @change="chooseProduct(Number($event.target.value))" :disabled="!rows.length"><option v-for="p in rows" :key="p.id" :value="p.id">{{p.name}}</option></select></div>
         <div v-if="graphRows.length" class="forecast-series" role="img" :aria-label="graphRows.map(v=>month(v.month)+': '+decimal(v.units)+' '+v.kind).join(', ')"><div v-for="v in graphRows" :key="v.month" class="forecast-bar-col"><span>{{decimal(v.units)}}</span><div class="forecast-bar-track"><i :class="v.kind" :style="{height:`${v.units/graphMax*100}%`}"></i></div><small>{{month(v.month)}}</small></div></div>

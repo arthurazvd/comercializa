@@ -1080,3 +1080,8 @@ textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px colo
 .movement-import-tools > summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 600; padding: 8px 4px; }
 .movement-import-tools > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .movement-import-tools[open] > summary { margin-bottom: 12px; }
+
+/* v1.8.1 — navegação e ajuda */
+.footer-data-link { background: none; color: inherit; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+@media (min-width: 851px) { .sidebar nav { flex-shrink: 1; overflow-y: auto; } }
+@media (max-width: 850px) { .sidebar nav { grid-template-columns: repeat(4,minmax(0,1fr)); } .main-content { padding-bottom: calc(165px + env(safe-area-inset-bottom)); } }
