@@ -1123,7 +1123,7 @@ function labelStatus(p) {
       <div class="footer-copy">
         <span>Desenvolvido por <strong>Arthur Azevêdo</strong></span>
         <small>© {{ copyrightYear }} Comercializa. Todos os direitos reservados.</small>
-        <small v-if="dashboard?.demo_mode"><button type="button" class="footer-data-link" @click="tab = 'about'">Dados de demonstração</button></small>
+        <small v-if="dashboard?.demo_mode"><button type="button" class="footer-data-link" @click="tab = 'about'">Origem dos dados</button></small>
         <small class="app-version-mobile">Versão {{ APP_VERSION }}</small>
       </div>
     </footer>

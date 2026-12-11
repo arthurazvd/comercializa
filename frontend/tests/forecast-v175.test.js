@@ -38,6 +38,6 @@ test('previsão recebe categorias e atualiza gráfico, totais e seleção a part
   assert.match(vue, /v-for="p in rows"/)
   assert.match(vue, /forecastTotals\(rows.value\)/)
   assert.doesNotMatch(vue, /selected.value\s*=\s*null/)
-  assert.match(app, /dashboard\?\.demo_mode[^\n]*Dados de demonstração/)
+  assert.match(app, /dashboard\?\.demo_mode[^\n]*Origem dos dados/)
   assert.doesNotMatch(app, /<strong>Base de análise<\/strong>/)
 })
