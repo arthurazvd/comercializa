@@ -1,6 +1,5 @@
 <script setup>
 import DemandForecast from './components/DemandForecast.vue'
-import HistoryImport from './components/HistoryImport.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { api, postWithRecovery, isTransientFailure, getAuthToken, saveAuthToken, clearAuthToken } from './api'
 import { actionableWriteMessage } from './operationFeedback'
@@ -542,7 +541,7 @@ async function loadAll() {
   // A URL inicial também determina os dados carregados; F5 em /estoque e /vendas
   // não pode depender de um watch(tab) que só dispara quando a aba muda.
   try {
-    await refreshResources([...new Set(['products', 'categories', ...(PAGE_RESOURCES[tab.value] || ['dashboard'])])])
+    await refreshResources([...new Set(['products', 'categories', 'dashboard', ...(PAGE_RESOURCES[tab.value] || ['dashboard'])])])
   } finally { loading.value = false }
 }
 
@@ -557,13 +556,8 @@ function refreshCatalogInBackground() {
   const names = tab.value === 'inventory' ? ['products', 'dashboard', 'stockOverview'] : ['products', 'dashboard']
   void refreshResources(names, { force: true })
 }
-function afterHistoryImport() {
-  invalidateResource('products','categories','dashboard','sales','movements','stockOverview')
-  void refreshResources(['products','categories','dashboard','sales','movements','stockOverview'], {force:true})
-  void refreshDashboardCharts({force:true})
-}
 function refreshVisibleData() {
-  const names = { dashboard: ['products', 'dashboard'], products: ['products', 'categories'], sales: ['sales', 'products'], inventory: ['products', 'stockOverview'], movements: ['movements', 'products'] }
+  const names = { dashboard: ['products', 'categories', 'dashboard'], products: ['products', 'categories'], sales: ['sales', 'products'], inventory: ['products', 'stockOverview'], movements: ['movements', 'products'] }
   void refreshResources(names[tab.value] || ['dashboard'], { force: true })
   if (tab.value === 'dashboard') void refreshDashboardCharts({ force: true })
 }
@@ -997,7 +991,7 @@ function labelStatus(p) {
     <div class="sidebar-footer"><div class="sidebar-footer-head"><span class="status-dot"></span> {{ syncDelayed ? 'Mostrando últimos dados' : authRequired ? 'Ambiente conectado' : 'Ambiente de desenvolvimento' }}</div><small>Gestão de loja de variedades · Versão {{ APP_VERSION }}</small></div>
   </aside>
   <main class="main-content">
-    <div v-if="dashboard?.demo_mode" class="panel" role="status"><strong>Base de análise</strong> · Histórico sintético, separado das operações reais.</div>
+
     <div class="topbar"><span class="topbar-path">PAINEL <span class="crumb">/ {{ { dashboard: 'Visão geral', sales: 'Vendas', products: 'Produtos', inventory: 'Posição de estoque', movements: 'Movimentações' }[tab] }}</span></span><div class="topbar-actions"><span class="topbar-date">{{ shortDate(today) }}</span><button type="button" class="icon-btn" :title="theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'" :aria-label="theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'" @click="theme = theme === 'dark' ? 'light' : 'dark'"><AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" /></button><button type="button" class="icon-btn" aria-label="Atualizar dados" title="Atualizar dados" @click="refreshVisibleData"><AppIcon name="refresh" /></button><span v-if="authRequired" class="topbar-user">{{ authUsername }}</span><button v-if="authRequired" type="button" class="btn secondary" title="Sair da conta" @click="signOut">Sair</button></div></div>
     <Transition name="toast"><div v-if="toast" :key="toast.id" :class="['toast-notice', toast.type]" @animationend="closeToastAtProgressEnd(toast.id)" :role="toast.type === 'error' ? 'alert' : 'status'" :aria-live="toast.type === 'error' ? 'assertive' : 'polite'"><span class="toast-glyph"><AppIcon :name="toast.type === 'error' ? 'alert' : 'check'" :size="20" /></span><span>{{ toast.text }}</span><button type="button" aria-label="Dispensar notificação" @click="toastController.dismiss()"><AppIcon name="close" :size="17" /></button><span class="toast-timer" aria-hidden="true" @animationend="closeToastAtProgressEnd(toast.id)"></span></div></Transition>
     <div v-if="loading && !dashboard" class="panel loading">Carregando dados…</div>
@@ -1011,7 +1005,7 @@ function labelStatus(p) {
         <button type="button" class="metric metric-click" @click="openModal('critico')"><div class="metric-top"><small>Estoque crítico</small><span class="metric-icon orange"><AppIcon name="alert" /></span></div><b>{{ inventoryCount.critico }}</b><span class="metric-detail">Ver produtos para reposição <AppIcon name="arrow" :size="14" /></span></button>
         <button type="button" class="metric metric-click" @click="openModal('vencido')"><div class="metric-top"><small>Produtos vencidos</small><span class="metric-icon red"><AppIcon name="clock" /></span></div><b>{{ inventoryCount.vencido }}</b><span class="metric-detail">{{ inventoryCount.a_vencer }} próximos do vencimento <AppIcon name="arrow" :size="14" /></span></button>
       </div>
-      <DemandForecast :revision="dashboard" />
+      <DemandForecast :revision="dashboard" :products="products" :categories="categories" />
       <div class="dashboard-chart-toolbar panel">
         <div><span class="eyebrow">ANÁLISE GERENCIAL</span><h2>Explore os dados de vendas</h2><p>Acompanhe período e indicadores. Receita considera os descontos, mas não representa lucro.</p></div>
         <div class="chart-controls"><label>Período<select v-model="chartPeriod"><option value="7d">Últimos 7 dias</option><option value="30d">Últimos 30 dias</option><option value="90d">Últimos 90 dias</option><option value="12m">Últimos 12 meses</option></select></label><label>Indicador<select v-model="chartMetric"><option value="revenue">Receita (R$)</option><option value="quantity">Unidades vendidas</option></select></label><label>Agrupar<select v-model="chartGrouping"><option value="day">Por dia</option><option value="week">Por semana</option><option value="month">Por mês</option></select></label><small v-if="chartLoading" class="chart-refreshing">Atualizando gráficos…</small></div>
@@ -1115,10 +1109,7 @@ function labelStatus(p) {
         <option v-for="p in movementProductOptions" :key="p.id" :value="p.id">{{ p.name }} · {{ p.stock ?? 0 }} un.</option>
       </select>
       <label>Quantidade (positiva = entrada; negativa = saída)<NumericField v-model="stockDelta" label="ajuste de estoque" required /></label><label>Justificativa<select v-model="stockReason" required><option v-for="r in MOVEMENT_REASONS" :key="r.value" :value="r.value" :disabled="r.direction !== 'both' && r.direction !== (Number(stockDelta) > 0 ? 'in' : 'out')">{{ r.label }}</option></select></label><label v-if="stockReason === 'outro' || stockReason === 'inventario' || stockCustomNote">{{ stockReason === 'outro' ? 'Descreva o motivo (obrigatório)' : 'Detalhes adicionais (opcional)' }}<input v-model="stockCustomNote" maxlength="180" :required="stockReason === 'outro'" placeholder="Explique o ocorrido..." /></label><label v-if="showingReceiptExpiry">Nova validade do lote<input v-model="stockExpiry" type="date" required :min="localDateISO()" /><small>Essa validade será registrada apenas para as unidades recebidas, sem substituir os lotes anteriores.</small></label><div v-if="isPurchaseReceipt" class="receipt-cost-panel"><span class="eyebrow">CUSTO DO NOVO LOTE</span><label>Custo unitário pago nesta compra (R$)<NumericField v-model="receiptUnitCost" label="custo unitário do novo lote" :min="0" step="0.01" :button-step="1" required /></label><label class="check-label"><input v-model="receiptUpdateReference" type="checkbox" /> Atualizar custo de referência do produto para esta compra</label><small class="help-text">Os lotes antigos permanecem com o custo histórico. A alteração de referência não muda o preço de venda.</small><label class="check-label"><input v-model="receiptUpdateSalePrice" type="checkbox" /> Alterar também o preço de venda para as próximas vendas</label><label v-if="receiptUpdateSalePrice">Novo preço de venda (R$)<NumericField v-model="receiptNewSalePrice" label="novo preço de venda" :min="0" step="0.01" :button-step="1" required /></label><p v-if="!movementCostValid" class="validation-hint">O preço de venda precisa ser maior que o custo do novo lote. Atualize o preço de venda para continuar.</p></div><p v-if="selectedMovementProduct?.perishable && Number(stockDelta) < 0" class="help-text">A baixa desconta primeiro o lote mais próximo do vencimento, incluindo lotes vencidos para descarte.</p><p v-if="!movementDirectionValid" class="validation-hint">A justificativa selecionada não corresponde ao sentido da movimentação.</p><button class="btn primary" type="submit" :disabled="busy || !movementFormValid"><AppIcon name="check" :size="17" /> {{ busy ? 'Salvando…' : 'Registrar movimentação' }}</button></form><article class="panel"><div class="panel-heading"><div><span class="eyebrow">AUDITORIA</span><h2>Histórico de estoque</h2></div><span class="count-pill">{{ filteredMovements.length }} registros</span></div><label>Filtrar por produto<select v-model="movementProduct"><option value="">Todos os produtos</option><option v-for="p in products" :key="p.id" :value="p.id">{{ p.name }}</option></select></label><div v-if="!filteredMovements.length" class="empty">Nenhum movimento encontrado.</div><div v-for="m in filteredMovements.slice(0, 50)" :key="m.id" class="detail-row"><div><strong>{{ m.product_name }}</strong><small>{{ m.justification_display || m.reason_display }} · {{ m.note || 'Sem observação' }}</small><small>{{ m.stock_before }} → {{ m.stock_after }} un. · {{ dateTime(m.created_at) }}</small><small v-for="(lot, li) in m.lots" :key="li">Lote: {{ lot.quantity > 0 ? "+" : "" }}{{ lot.quantity }} un. · {{ lot.expiration_date ? `Validade ${shortDate(lot.expiration_date)}` : 'Sem validade' }}<span v-if="lot.unit_cost != null"> · Custo {{ money(lot.unit_cost) }}/un.</span></small></div><span :class="['change-amount', m.delta > 0 ? 'positive' : 'negative']">{{ m.delta > 0 ? '+' : '' }}{{ m.delta }}</span></div></article></div>
-      <details class="movement-import-tools">
-        <summary>Importar XML</summary>
-        <HistoryImport @imported="afterHistoryImport" />
-      </details>
+
     </section>
     <footer class="app-footer" aria-label="Rodapé do Comercializa">
       <div class="footer-brand">
@@ -1128,6 +1119,7 @@ function labelStatus(p) {
       <div class="footer-copy">
         <span>Desenvolvido por <strong>Arthur Azevêdo</strong></span>
         <small>© {{ copyrightYear }} Comercializa. Todos os direitos reservados.</small>
+        <small v-if="dashboard?.demo_mode">Histórico simulado · ambiente de análise</small>
         <small class="app-version-mobile">Versão {{ APP_VERSION }}</small>
       </div>
     </footer>
