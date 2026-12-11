@@ -246,7 +246,7 @@ class StockMovementSerializer(serializers.ModelSerializer):
         outgoing = [
             {'expiration_date': a.lot.expiration_date, 'unit_cost': a.lot.unit_cost,
              'quantity': a.quantity if obj.reason == StockMovement.Reason.REVERSAL else -a.quantity}
-            for a in obj.lot_allocations.select_related('lot').all()
+            for a in obj.lot_allocations.all()
         ]
         incoming = [
             {'expiration_date': lot.expiration_date, 'unit_cost': lot.unit_cost,
