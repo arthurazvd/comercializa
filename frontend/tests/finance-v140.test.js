@@ -27,5 +27,5 @@ test('financial section is responsive and version is semver', () => {
   assert.match(css, /financial-kpis/)
   assert.match(css, /financial-entry-row/)
   assert.match(css, /@media\(max-width:560px\)/)
-  assert.match(version, /\b1\.7\.1\b/)
+  assert.match(version, /\b\d+\.\d+\.\d+\b/)
 })
