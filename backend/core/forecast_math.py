@@ -13,6 +13,36 @@ def exponential(values, alpha):
     return level
 
 
+def weighted_average(values, k):
+    weights = range(1, k+1)
+    return sum(v*w for v, w in zip(values[-k:], weights)) / sum(weights)
+
+
+def linear_trend(values):
+    n = len(values)
+    mean_x = (n-1)/2
+    mean_y = sum(values)/n
+    slope = sum((i-mean_x)*(v-mean_y) for i,v in enumerate(values)) / sum((i-mean_x)**2 for i in range(n))
+    return max(0, mean_y + slope*(n-mean_x))
+
+
+def holt(values, alpha=.5, beta=.3):
+    level, trend = float(values[0]), float(values[1]-values[0])
+    for value in values[1:]:
+        previous = level
+        level = alpha*value + (1-alpha)*(level+trend)
+        trend = beta*(level-previous) + (1-beta)*trend
+    return max(0, level+trend)
+
+
+def seasonal_naive(values):
+    return values[-12]
+
+
+def seasonal_blend(values):
+    return (seasonal_naive(values) + moving_average(values, 3))/2
+
+
 def choose_forecast(values):
     """Use identical expanding-window one-step folds for every eligible model."""
     n = len(values)
@@ -22,9 +52,15 @@ def choose_forecast(values):
         return {'method': 'Média simples (histórico curto)', 'prediction': sum(values)/n, 'next_prediction': sum(values)/n,
                 'mae': None, 'rmse': None, 'wape': None, 'folds': 0, 'candidates': []}
     ks = [k for k in (2,3,4,6) if k <= n-3]
-    candidates = [(f'MM k={k}', lambda v,k=k: moving_average(v,k)) for k in ks]
-    candidates += [(f'SES α={a:g}', lambda v,a=a: exponential(v,a)) for a in (.2,.5,.8)]
+    candidates = [(f'Média móvel simples ({k} meses)', lambda v,k=k: moving_average(v,k)) for k in ks]
+    candidates += [(f'Suavização exponencial simples (α={a:g})', lambda v,a=a: exponential(v,a)) for a in (.2,.5,.8)]
+    candidates += [(f'Média móvel ponderada ({k} meses)', lambda v,k=k: weighted_average(v,k)) for k in ks]
+    candidates += [('Regressão linear', linear_trend), ('Método de Holt (α=0,5; β=0,3)', holt)]
     start = max(ks)
+    if n >= 14:
+        candidates += [('Previsão sazonal ingênua (12 meses)', seasonal_naive),
+                       ('Combinação sazonal (50% anual + 50% média de 3 meses)', seasonal_blend)]
+        start = 12
     scored=[]
     for name, fn in candidates:
         errors=[fn(values[:i])-values[i] for i in range(start,n)]

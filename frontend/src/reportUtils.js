@@ -25,7 +25,7 @@ export function inventoryStatus(product, dateISO = localDateISO()) {
 
 export function matchProductSearch(product, term) {
   const normalized = term.trim().toLocaleLowerCase('pt-BR')
-  return !normalized || [product.name, product.sku, product.category_name, product.category]
+  return !normalized || [product.name, product.category_name, product.category]
     .some(value => String(value ?? '').toLocaleLowerCase('pt-BR').includes(normalized))
 }
 

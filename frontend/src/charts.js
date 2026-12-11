@@ -3,7 +3,7 @@ export function sortedSaleOptions(products, query = '', limit = 60) {
   const term = query.trim().toLocaleLowerCase('pt-BR')
   return products.filter(p => {
     const eligible = p.active && Number(p.available_stock ?? p.stock) > 0
-    const matches = !term || [p.name, p.sku, p.category_name].some(x => String(x ?? '').toLocaleLowerCase('pt-BR').includes(term))
+    const matches = !term || [p.name, p.category_name].some(x => String(x ?? '').toLocaleLowerCase('pt-BR').includes(term))
     return eligible && matches
   }).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base', numeric: true })).slice(0, limit)
 }

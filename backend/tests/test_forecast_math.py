@@ -26,7 +26,7 @@ def test_models_use_same_folds():
     history=[1,3,2,4,5,8,9,6,3,2,8,5,7,4]
     result=choose_forecast(history)
     assert result['mae'] == min(x['mae'] for x in result['candidates'])
-    assert result['folds'] == 8
+    assert result['folds'] == 2
 
 
 def test_seasonal_reference_requires_repeated_years():
@@ -40,3 +40,20 @@ def test_seasonal_reference_requires_repeated_years():
 def test_two_step_projection():
     model=choose_forecast([3]*14)
     assert model['prediction']==model['next_prediction']==3
+
+
+def test_seasonal_models_and_common_folds():
+    from core.forecast_math import seasonal_naive, seasonal_blend, linear_trend, weighted_average, holt
+    values = [20, 100, 3, 7, 1, 2, 4, 9, 3, 5, 8, 12, 20, 100]
+    result = choose_forecast(values)
+    assert result['method'] == 'Previsão sazonal ingênua (12 meses)'
+    assert result['prediction'] == 3 and result['next_prediction'] == 7
+    assert result['mae'] == 0
+    assert {c['folds'] for c in result['candidates']} == {2}
+    assert seasonal_naive(values) == 3
+    assert seasonal_blend(values) == (3 + (12+20+100)/3)/2
+    assert weighted_average([1,2,3],3) == 14/6
+    assert linear_trend([1,2,3]) == 4
+    assert linear_trend([3,2,1,0]) == 0
+    assert holt([1,2,3]) == 4
+    assert all('sazonal' not in c['method'].lower() for c in choose_forecast(values[:13])['candidates'])

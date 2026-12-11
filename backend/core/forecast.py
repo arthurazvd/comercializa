@@ -78,6 +78,7 @@ def _format_candidate(candidate):
     return {
         **candidate,
         'prediction': round(candidate['prediction'], 2),
+        'next_prediction': round(candidate['next_prediction'], 2),
         'mae': round(candidate['mae'], 2),
         'rmse': round(candidate['rmse'], 2),
         'wape': _round_optional(candidate['wape']),
@@ -90,9 +91,6 @@ def _model_details(months, history, current, target):
     current_prediction = model['prediction']
     prediction = model.get('next_prediction', current_prediction)
     reference = seasonal_reference(list(zip(months, values)), target)
-    # A single previous observation is context, not proof of recurrence.
-    if reference['average'] is not None:
-        prediction = (prediction + reference['average']) / 2
     return {
         'months': len(values),
         'last_month': values[-1],
@@ -144,6 +142,7 @@ def _purchase_details(product, history, months, today, target, forecast):
         )
     contribution = margin * min(quantity, ceil(forecast['forecast'])) if quantity else Decimal(0)
     return {
+        'unit_purchase_cost': float(product.purchase_price),
         'stock': available,
         'usable_stock': usable,
         'minimum': reserve,
