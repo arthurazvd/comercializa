@@ -1,9 +1,10 @@
 from django.urls import include, path
+from .history_views import HistoryImportView
 from .auth_views import HealthView, SessionStatusView, LoginView, LogoutView
 from rest_framework.routers import DefaultRouter
 from .views import (
     CategoryViewSet, ProductViewSet, SaleListCreateView,
-    StockMovementListCreateView, DashboardView, SaleCancelView, OperationStatusView,
+    StockMovementListCreateView, DashboardView, SaleCancelView, OperationStatusView, DemandForecastView,
 )
 
 from .financial_entries import FinancialEntriesView, FinancialEntryVoidView
@@ -24,6 +25,8 @@ urlpatterns = [
     path("operations/<str:key>/", OperationStatusView.as_view(), name="operation-status"),
     path("stock-movements/", StockMovementListCreateView.as_view(), name="stock-movements"),
     path("dashboard/", DashboardView.as_view(), name="dashboard"),
+    path("history-import/", HistoryImportView.as_view(), name="history-import"),
+    path("forecast/", DemandForecastView.as_view(), name="forecast"),
     path("stock-overview/", StockOverviewView.as_view(), name="stock-overview"),
     path("stock-export/", StockExportView.as_view(), name="stock-export"),
     path("reports/finance/", FinanceReportView.as_view(), name="finance-report"),

@@ -12,3 +12,6 @@ psycopg[binary]>=3.2,<4.0
 gunicorn>=22,<24
 whitenoise>=6.9,<7.0
 Pillow>=11.0,<13.0
+
+# Parser XML com proteção contra DTD e entidades externas.
+defusedxml>=0.7.1,<0.8

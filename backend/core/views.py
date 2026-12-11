@@ -22,6 +22,8 @@ from .serializers import (
     StockMovementSerializer, StockAdjustmentSerializer,
 )
 from .services import dashboard_data
+from .forecast import demand_forecast
+from django.conf import settings
 from rest_framework import serializers
 
 
@@ -212,4 +214,11 @@ class OperationStatusView(APIView):
 
 class DashboardView(APIView):
     def get(self, request):
-        return Response(dashboard_data())
+        data = dashboard_data()
+        data["demo_mode"] = getattr(settings, "DEMO_MODE", False)
+        return Response(data)
+
+
+class DemandForecastView(APIView):
+    def get(self, request):
+        return Response(demand_forecast())

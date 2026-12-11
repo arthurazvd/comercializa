@@ -133,6 +133,13 @@ jobs:
         with:
           projectBaseDir: .
           args: -Dsonar.qualitygate.wait=true
+      - name: Diagnosticar condições do Quality Gate
+        if: failure()
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: |
+          python scripts/sonar_gate_diagnostics.py
 
   docker:
     name: Docker | build e smoke local

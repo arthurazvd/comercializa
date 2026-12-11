@@ -26,3 +26,8 @@ htmlcov/
 .pytest_cache/
 .mutmut-cache
 mutants/
+
+# Banco de demonstração local
+backend/comercializa_demo.sqlite3
+
+backend/comercializa_analise.sqlite3
