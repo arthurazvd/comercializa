@@ -18,7 +18,7 @@ test('categoria usa IDs do catálogo, inclusive categoria ausente e tipos distin
   assert.equal(filterForecastRows(forecasts,products,{category:'99'}).length,0)
 })
 test('categoria combina com busca, reposição e totais do recorte', () => {
-  const rows=filterForecastRows(forecasts,products,{category:'7',search:' H1 ',onlyBuy:true})
+  const rows=filterForecastRows(forecasts,products,{category:'7',search:' Havaiana azul ',onlyBuy:true})
   assert.deepEqual(rows.map(p=>p.id),[1])
   assert.deepEqual(forecastTotals(rows),{recommendedCount:1,purchaseCost:60})
   assert.deepEqual(forecastTotals([]),{recommendedCount:0,purchaseCost:0})

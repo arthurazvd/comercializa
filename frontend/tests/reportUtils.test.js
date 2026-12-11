@@ -11,9 +11,9 @@ test('URL codifica período e filtros opcionais', () => {
   assert.equal(queryReport({ start: '2026-01-01', end: '2026-01-31', category: 2, product: 3 }),
     'start=2026-01-01&end=2026-01-31&category=2&product=3')
 })
-test('consulta de produtos ignora caixa e inclui SKU', () => {
+test('consulta de produtos ignora caixa e não busca SKU', () => {
   assert.equal(matchProductSearch({ name: 'Chapéu de palha', sku: 'VEST-002' }, 'chapÉu'), true)
-  assert.equal(matchProductSearch({ name: 'Chapéu de palha', sku: 'VEST-002' }, 'vest-002'), true)
+  assert.equal(matchProductSearch({ name: 'Chapéu de palha', sku: 'VEST-002' }, 'vest-002'), false)
   assert.equal(matchProductSearch({ name: 'Chapéu de palha' }, 'carregador'), false)
 })
 test('classificação tem prioridade para vencido e validade próxima', () => {

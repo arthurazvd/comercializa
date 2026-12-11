@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { api } from '../api'
-import { filterForecastRows, forecastTotals, keepForecastSelection } from '../forecastFilters.js'
+import { filterForecastRows, forecastTotals, keepForecastSelection, formatForecastMonth, purchaseScenario } from '../forecastFilters.js'
 const props = defineProps({
   revision: { type: Object, default: null },
   products: { type: Array, default: () => [] },
@@ -35,7 +35,19 @@ const graphRows = computed(()=>{const p=graphProduct.value;if(!p)return [];retur
 const graphMax = computed(()=>Math.max(1,...graphRows.value.map(x=>x.units)))
 const currency = value => Number(value || 0).toLocaleString('pt-BR', {style:'currency',currency:'BRL'})
 const decimal = value => value == null ? '—' : Number(value).toLocaleString('pt-BR',{maximumFractionDigits:2})
-const month = value => value ? value.split('-').reverse().join('/') : '—'
+const month = formatForecastMonth
+const scenarioModel = ref('auto'), variation = ref(0), scenarioReserve = ref(0)
+watch(() => graphProduct.value?.id, () => {
+  scenarioModel.value = 'auto'; variation.value = 0; scenarioReserve.value = graphProduct.value?.minimum ?? 0
+}, { immediate: true })
+const scenario = computed(() => {
+  const p = graphProduct.value
+  if (!p) return null
+  const model = p.candidates.find(c => c.method === scenarioModel.value)
+  return purchaseScenario(model?.prediction ?? p.current_prediction, model?.next_prediction ?? p.forecast,
+    p.current_sold, p.usable_stock, Math.max(0, Number(scenarioReserve.value) || 0), Number(variation.value) || 0,
+    Number(p.unit_purchase_cost || 0))
+})
 async function load() {
   if (busy.value) return
   const id = ++requestId; busy.value = true; error.value = false
@@ -55,28 +67,37 @@ watch(() => props.revision, (value, old) => { if(value && old && value !== old) 
     <template v-if="data">
       <div class="forecast-filters">
         <label>Categoria<select v-model="category"><option value="">Todas as categorias</option><option v-for="c in categories" :key="c.id" :value="String(c.id)">{{ c.name }}</option><option value="uncategorized">Sem categoria</option></select></label>
-        <label>Pesquisar produto<input v-model="search" type="search" placeholder="Nome ou SKU" /></label>
+        <label>Pesquisar produto<input v-model="search" type="search" placeholder="Nome do produto ou categoria" /></label>
         <label class="check-label"><input v-model="onlyBuy" type="checkbox" /> Apenas reposições</label>
       </div>
       <div class="forecast-summary"><div><small>Próximo mês</small><strong>{{ month(data.target_month) }}</strong></div><div><small>Produtos a repor</small><strong>{{ totals.recommendedCount }}</strong></div><div><small>Investimento estimado</small><strong>{{ currency(totals.purchaseCost) }}</strong></div><div><small>Último mês treinado</small><strong>{{ month(data.training_end) }}</strong></div></div>
       <p v-if="data.limited_history" class="forecast-note">{{ data.limited_history }} produto(s) do catálogo sem histórico suficiente para previsão.</p>
-      <p class="forecast-note">Médias móveis e suavização exponencial comparadas por MAE em meses completos. Compras cobrem o restante do mês atual e o próximo mês. Produtos de baixo giro não recebem reserva mínima automática. A comparação anual é indicativa; um único ano não confirma sazonalidade. Estimativas não garantem lucro; não executam pedidos automaticamente.</p>
+      <p class="forecast-note">Modelos de séries temporais comparados pelo MAE (erro absoluto médio) em meses completos, com RMSE como desempate. Quando há pelo menos 14 meses completos, os modelos sazonais usam o mesmo mês do ano anterior e todos são comparados nos mesmos meses de validação. Um único ciclo anual não comprova sazonalidade; poucos meses de validação reduzem a confiança. Compras cobrem o restante do mês atual e o próximo mês. Estimativas não garantem lucro nem executam pedidos.</p>
       <div class="forecast-visual-grid">
-        <section class="forecast-visual"><div class="panel-heading"><div><h3>Vendas e previsão</h3><p>{{graphProduct?.name || 'Sem histórico'}}</p></div><select aria-label="Produto do gráfico" :value="graphProduct?.id" @change="chooseProduct(Number($event.target.value))" :disabled="!rows.length"><option v-for="p in rows" :key="p.id" :value="p.id">{{p.name}} · {{p.sku}}</option></select></div>
-        <div v-if="graphRows.length" class="forecast-series" role="img" :aria-label="graphRows.map(v=>month(v.month)+': '+decimal(v.units)+' '+v.kind).join(', ')"><div v-for="v in graphRows" :key="v.month" class="forecast-bar-col"><span>{{decimal(v.units)}}</span><div class="forecast-bar-track"><i :class="v.kind" :style="{height:`${v.units/graphMax*100}%`}"></i></div><small>{{v.month.slice(5)}}/{{v.month.slice(2,4)}}</small></div></div>
+        <section class="forecast-visual"><div class="panel-heading"><div><h3>Vendas e previsão</h3><p>{{graphProduct?.name || 'Sem histórico'}}</p></div><select aria-label="Produto do gráfico" :value="graphProduct?.id" @change="chooseProduct(Number($event.target.value))" :disabled="!rows.length"><option v-for="p in rows" :key="p.id" :value="p.id">{{p.name}}</option></select></div>
+        <div v-if="graphRows.length" class="forecast-series" role="img" :aria-label="graphRows.map(v=>month(v.month)+': '+decimal(v.units)+' '+v.kind).join(', ')"><div v-for="v in graphRows" :key="v.month" class="forecast-bar-col"><span>{{decimal(v.units)}}</span><div class="forecast-bar-track"><i :class="v.kind" :style="{height:`${v.units/graphMax*100}%`}"></i></div><small>{{month(v.month)}}</small></div></div>
         <div class="forecast-legend"><span><i class="historical"></i> Histórico completo</span><span><i class="partial"></i> Mês atual parcial</span><span><i class="forecast"></i> Previsão próximo mês</span></div>
-        <p v-if="graphProduct">Projeção: <strong>{{decimal(graphProduct.forecast)}} un.</strong> · Mesmo mês anterior: <strong>{{decimal(graphProduct.last_year_same_month)}}</strong> · Comprar: <strong>{{graphProduct.purchase}} un.</strong></p></section>
+        <p v-if="graphProduct">Projeção: <strong>{{decimal(graphProduct.forecast)}} un.</strong> · Mesmo mês do ano anterior: <strong>{{decimal(graphProduct.last_year_same_month)}}</strong> · Comprar: <strong>{{graphProduct.purchase}} un.</strong></p></section>
         <section class="forecast-visual"><h3>O que vendeu nesta época?</h3><p>Referência do mês alvo em anos anteriores.</p><div v-for="p in seasonal" :key="p.id" class="seasonal-row"><button class="forecast-detail" @click="chooseProduct(p.id)">{{p.name}}</button><strong>{{p.last_year_same_month}} un.</strong><small>{{p.purchase>0?`Comprar ${p.purchase} un.`:p.action}}</small><div class="seasonal-track"><i :style="{width:`${p.last_year_same_month/Math.max(1,seasonal[0]?.last_year_same_month||1)*100}%`}"></i></div></div><p v-if="!seasonal.length">Ainda não há observações anteriores para o mês alvo.</p></section>
       </div>
 
+      <section v-if="graphProduct && scenario" class="forecast-visual">
+        <h3>Simulação de decisão (What-if)</h3><p>{{ graphProduct.name }} · cenário hipotético, sem alteração de estoque ou compra automática.</p>
+        <div class="forecast-filters"><label>Modelo<select v-model="scenarioModel"><option value="auto">Automático — {{ graphProduct.method }}</option><option v-for="c in graphProduct.candidates" :key="c.method" :value="c.method">{{ c.method }}</option></select></label>
+        <label>Variação da demanda futura (%)<input v-model.number="variation" type="range" min="-50" max="100" step="5" />{{ variation }}%</label>
+        <label>Estoque de segurança<input v-model.number="scenarioReserve" type="number" min="0" step="1" /></label></div>
+        <div class="forecast-summary"><div><small>Demanda ajustada</small><strong>{{ decimal(scenario.adjusted) }} un.</strong></div><div><small>Compra no cenário</small><strong>{{ scenario.quantity }} un.</strong></div><div><small>Investimento no cenário</small><strong>{{ currency(scenario.cost) }}</strong></div></div>
+        <p class="forecast-note">A simulação é aritmética e não substitui as restrições comerciais da recomendação automática (margem e giro recente).</p>
+        <button type="button" class="btn secondary" @click="scenarioModel='auto'; variation=0; scenarioReserve=graphProduct.minimum">Restaurar cenário</button>
+      </section>
       <p v-if="!visible.length" class="empty">Nenhum produto atende aos filtros selecionados.</p>
-      <div class="forecast-table-wrap" v-else><table class="forecast-table"><thead><tr><th>Produto / método</th><th>Último mês</th><th>Previsão</th><th>Mesmo mês anterior</th><th>Saldo</th><th>Comprar</th><th>Custo</th><th>MAE</th></tr></thead><tbody><tr v-for="p in visible" :key="p.id"><td><button type="button" class="forecast-detail" @click="toggleDetails(p.id)">{{ p.name }}</button><small>{{ p.method }}</small></td><td>{{ p.last_month }}</td><td>{{ decimal(p.forecast) }}</td><td>{{ decimal(p.last_year_same_month) }}</td><td>{{ p.usable_stock }}</td><td><strong>{{ p.purchase }}</strong></td><td>{{ currency(p.purchase_cost) }}</td><td>{{ decimal(p.mae) }}</td></tr></tbody></table></div>
+      <div class="forecast-table-wrap" v-else><table class="forecast-table"><thead><tr><th>Produto / método</th><th>Último mês</th><th>Previsão</th><th>Mesmo mês do ano anterior</th><th>Saldo</th><th>Comprar</th><th>Custo</th><th>MAE</th></tr></thead><tbody><tr v-for="p in visible" :key="p.id"><td><button type="button" class="forecast-detail" @click="toggleDetails(p.id)">{{ p.name }}</button><small>{{ p.method }}</small></td><td>{{ p.last_month }}</td><td>{{ decimal(p.forecast) }}</td><td>{{ decimal(p.last_year_same_month) }}</td><td>{{ p.usable_stock }}</td><td><strong>{{ p.purchase }}</strong></td><td>{{ currency(p.purchase_cost) }}</td><td>{{ decimal(p.mae) }}</td></tr></tbody></table></div>
       <button v-if="rows.length>6" type="button" class="btn secondary" @click="expanded=!expanded">{{ expanded ? 'Mostrar menos' : `Ver todos (${rows.length})` }}</button>
       <div v-if="selected" class="forecast-details"><div class="panel-heading"><div><h3>{{ selected.name }}</h3><p>{{ selected.action }} · {{ selected.months }} meses completos · {{ selected.folds }} previsões de validação</p></div><button class="btn secondary" @click="detailId=null">Fechar</button></div>
         
         <p>Estoque utilizável: {{ selected.usable_stock }} · reserva de planejamento: {{ selected.minimum }} · vendido no mês em andamento: {{ selected.current_sold }} · margem unitária estimada antes de descontos: {{ currency(selected.unit_margin_before_discounts) }}.</p>
-        <div v-if="selected.candidates.length" class="forecast-table-wrap"><table class="forecast-table"><thead><tr><th>Modelo</th><th>Previsão</th><th>MAE</th><th>RMSE</th><th>WAPE %</th></tr></thead><tbody><tr v-for="c in selected.candidates" :key="c.method"><td>{{ c.method }}{{ c.method===selected.method?' (selecionado)':'' }}</td><td>{{ decimal(c.prediction) }}</td><td>{{ decimal(c.mae) }}</td><td>{{ decimal(c.rmse) }}</td><td>{{ decimal(c.wape) }}</td></tr></tbody></table></div>
-        <p v-else>Histórico curto: média simples, ainda sem validação comparável.</p>
+        <div v-if="selected.candidates.length" class="forecast-table-wrap"><table class="forecast-table"><thead><tr><th>Modelo</th><th>Previsão próximo mês</th><th>MAE</th><th>RMSE</th><th>WAPE %</th></tr></thead><tbody><tr v-for="c in selected.candidates" :key="c.method"><td>{{ c.method }}{{ c.method===selected.method?' (selecionado)':'' }}</td><td>{{ decimal(c.next_prediction ?? c.prediction) }}</td><td>{{ decimal(c.mae) }}</td><td>{{ decimal(c.rmse) }}</td><td>{{ decimal(c.wape) }}</td></tr></tbody></table></div>
+        <p v-else>Histórico curto: média simples, ainda sem validação comparável.</p><p v-if="selected.folds > 0 && selected.folds < 3" class="forecast-note">Atenção: comparação baseada em apenas {{ selected.folds }} meses; evidência limitada.</p>
       </div>
     </template>
   </article>
