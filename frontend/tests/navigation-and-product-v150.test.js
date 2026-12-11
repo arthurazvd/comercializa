@@ -10,7 +10,7 @@ const serializers = read('../../backend/core/serializers.py')
 const api = read('../src/api.js')
 
 test('cada tela principal tem endereço próprio e reload preserva a seção', () => {
-  const expected = { dashboard: '/visao-geral', sales: '/vendas', products: '/produtos', inventory: '/estoque', movements: '/movimentacoes' }
+  const expected = { dashboard: '/visao-geral', sales: '/vendas', products: '/produtos', inventory: '/estoque', movements: '/movimentacoes', instructions: '/instrucoes', about: '/sobre' }
   assert.deepEqual(TAB_PATHS, expected)
   for (const [name, path] of Object.entries(expected)) {
     assert.equal(pathForTab(name), path)

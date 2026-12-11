@@ -2,6 +2,7 @@
 export const TAB_PATHS = Object.freeze({
   dashboard: '/visao-geral', sales: '/vendas', products: '/produtos',
   inventory: '/estoque', movements: '/movimentacoes',
+  instructions: '/instrucoes', about: '/sobre',
 })
 export const FINANCE_PATH = '/financeiro'
 const pathTab = Object.fromEntries(Object.entries(TAB_PATHS).map(([tab, path]) => [path, tab]))
