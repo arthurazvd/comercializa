@@ -86,6 +86,17 @@ else:
         'NAME': BASE_DIR / 'db.sqlite3',
     }}
 
+# A base histórica sintética online é opt-in e exige banco dedicado.
+ANALYSIS_POSTGRES_ENABLED = env_bool('COMERCIALIZA_ANALYSIS_MODE')
+DEMO_MODE = ANALYSIS_POSTGRES_ENABLED
+if ANALYSIS_POSTGRES_ENABLED and (
+    DATABASES['default']['ENGINE'] != 'django.db.backends.postgresql'
+    or DATABASES['default']['NAME'] != 'comercializa_analise'
+):
+    raise ImproperlyConfigured(
+        'COMERCIALIZA_ANALYSIS_MODE exige um PostgreSQL dedicado chamado comercializa_analise.'
+    )
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
