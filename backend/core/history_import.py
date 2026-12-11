@@ -42,8 +42,18 @@ def backdate(model, obj, ts):
 def validate_origin(simulated):
     if simulated != getattr(settings, 'DEMO_MODE', False):
         raise ValueError('Dados simulados exigem banco de análise isolado; dados registrados exigem banco regular.')
-    if simulated and (connection.vendor != 'sqlite' or Path(connection.settings_dict['NAME']).name not in ('comercializa_demo.sqlite3', 'comercializa_analise.sqlite3')):
+    if simulated and not is_isolated_analysis_database():
         raise ValueError('Banco de análise isolado obrigatório.')
+
+
+def is_isolated_analysis_database():
+    if connection.vendor == 'sqlite':
+        return Path(connection.settings_dict['NAME']).name in (
+            'comercializa_demo.sqlite3', 'comercializa_analise.sqlite3',
+        )
+    if connection.vendor == 'postgresql' and getattr(settings, 'ANALYSIS_POSTGRES_ENABLED', False):
+        return connection.settings_dict['NAME'] == 'comercializa_analise'
+    return False
 
 
 def parse_history(raw):

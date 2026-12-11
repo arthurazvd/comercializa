@@ -140,3 +140,39 @@ def test_parse_size_and_simulated_database_guard(settings, monkeypatch):
         history_import.parse_history(raw)
     monkeypatch.setattr(history_import, 'connection', SimpleNamespace(vendor='sqlite', settings_dict={'NAME':'comercializa_analise.sqlite3'}))
     assert history_import.parse_history(raw)[0].get('origin') == 'simulated'
+
+
+@pytest.mark.parametrize('vendor,name,enabled,expected', [
+    ('postgresql', 'comercializa_analise', True, True),
+    ('postgresql', 'comercializa_analise', False, False),
+    ('postgresql', 'neondb', True, False),
+    ('sqlite', '/tmp/comercializa_analise.sqlite3', False, True),
+    ('sqlite', '/tmp/comercializa_demo.sqlite3', False, True),
+    ('sqlite', '/tmp/db.sqlite3', False, False),
+    ('mysql', 'comercializa_analise', True, False),
+])
+def test_isolated_analysis_database_matrix(settings, monkeypatch, vendor, name, enabled, expected):
+    from types import SimpleNamespace
+    from core import history_import
+    settings.ANALYSIS_POSTGRES_ENABLED = enabled
+    monkeypatch.setattr(history_import, 'connection', SimpleNamespace(vendor=vendor, settings_dict={'NAME':name}))
+    assert history_import.is_isolated_analysis_database() is expected
+
+
+@pytest.mark.django_db
+def test_simulated_import_keeps_origin_and_rejects_nonempty_base(settings, monkeypatch):
+    from core import history_import
+    settings.REQUIRE_AUTH = False
+    settings.DEMO_MODE = True
+    monkeypatch.setattr(history_import, 'is_isolated_analysis_database', lambda: True)
+    raw = XML.replace(b'origin="recorded"', b'origin="simulated"')
+    client = APIClient()
+    assert post(client, XML, True).status_code == 400
+    assert post(client, raw).status_code == 200
+    assert not Product.objects.exists()
+    assert post(client, raw, True).status_code == 201
+    assert Sale.objects.get().is_simulated is True
+    assert HistoricalImport.objects.get().origin == 'simulated'
+    assert FinancialEntry.objects.get().description.startswith('[Simulado] ')
+    assert post(client, raw.replace(b'TEST-2025-001', b'TEST-2025-002'), True).status_code == 400
+    assert Sale.objects.count() == 1
